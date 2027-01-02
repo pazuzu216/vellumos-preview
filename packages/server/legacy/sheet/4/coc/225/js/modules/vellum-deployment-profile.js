@@ -22,11 +22,9 @@
     };
     var LEGACY_VTT_MANIFEST_PARTS = [
         '/apps/entropy-admin/',
-        '/apps/dice-roller/',
         '/apps/player-rolls/',
         '/apps/d6-starwars/',
         '/apps/aliens-character-sheet-raster/',
-        '/apps/sheet-designer/',
         '/apps/rules-calculator/',
         '/apps/player-handouts/',
         '/apps/house-rules/',

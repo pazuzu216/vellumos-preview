@@ -1,0 +1,23 @@
+{
+  "name": "Sheet Designer",
+  "version": "1.0.1",
+  "description": "Design RPG sheet layouts over your own background and export JSON.",
+  "icon": "./icon.svg",
+  "url": "./index.html",
+  "permissions": [
+    "storage"
+  ],
+  "windowPrefs": {
+    "width": 1100,
+    "height": 740
+  },
+  "minSize": {
+    "width": 360,
+    "height": 320
+  },
+  "author": "Gisle Kirkhaug",
+  "license": "GPL 3.0",
+  "categories": [
+    "tools"
+  ]
+}

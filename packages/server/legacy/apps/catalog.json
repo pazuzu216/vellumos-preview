@@ -154,6 +154,97 @@
         "media"
       ],
       "author": "Gisle Kirkhaug"
+    },
+    {
+      "name": "VellumOS Calc",
+      "version": "1.2.1",
+      "description": "Work with ODS and CSV spreadsheets, formulas and formatting.",
+      "author": "Gisle Kirkhaug",
+      "categories": [
+        "tools"
+      ],
+      "icon": "/apps/vellum-calc/icon.svg",
+      "manifestUrl": "/apps/vellum-calc/manifest.json"
+    },
+    {
+      "name": "VellumOS Editor",
+      "version": "2.12.0",
+      "description": "Edit code and documents with Monaco, search and writing assistance.",
+      "author": "Gisle Kirkhaug",
+      "categories": [
+        "tools"
+      ],
+      "icon": "/apps/vellum-editor/icon.svg",
+      "manifestUrl": "/apps/vellum-editor/manifest.json"
+    },
+    {
+      "name": "Vellum Nebula",
+      "version": "0.2.1",
+      "description": "Explore an animated particle scene with selectable rendering backends.",
+      "author": "Gisle Kirkhaug",
+      "categories": [
+        "tools"
+      ],
+      "icon": "/apps/graphics-nebula/icon.svg",
+      "manifestUrl": "/apps/graphics-nebula/manifest.json"
+    },
+    {
+      "name": "Vellum Shader Lab",
+      "version": "0.1.13",
+      "description": "Try CRT effects, scanlines and multi-pass shader packs.",
+      "author": "Gisle Kirkhaug",
+      "categories": [
+        "tools"
+      ],
+      "icon": "/apps/shader-lab/icon.svg",
+      "manifestUrl": "/apps/shader-lab/manifest.json"
+    },
+    {
+      "name": "Scratchpad",
+      "version": "1.0.2",
+      "description": "Keep a quick note between sessions on this device.",
+      "author": "Gisle Kirkhaug",
+      "categories": [
+        "tools"
+      ],
+      "icon": "/apps/isolated-scratchpad/icon.svg",
+      "manifestUrl": "/apps/isolated-scratchpad/manifest.json"
+    },
+    {
+      "name": "Sheet Designer",
+      "version": "1.0.1",
+      "description": "Design RPG sheet layouts over your own background and export JSON.",
+      "author": "Gisle Kirkhaug",
+      "categories": [
+        "tools"
+      ],
+      "icon": "/apps/sheet-designer/icon.svg",
+      "manifestUrl": "/apps/sheet-designer/manifest.json"
+    },
+    {
+      "name": "Local Dice Roller",
+      "version": "1.0.0",
+      "description": "Roll dice locally with modifiers and a private history. No TSim verification.",
+      "author": "Gisle Kirkhaug",
+      "categories": [
+        "tools"
+      ],
+      "icon": "/apps/dice-roller/icon.svg",
+      "manifestUrl": "/apps/dice-roller/manifest.json"
+    },
+    {
+      "name": "Skokk RPG",
+      "version": "0.2.72",
+      "description": "Norwegian T12 character sheets, equipment, initiative and journal.",
+      "author": "Gisle Kirkhaug",
+      "categories": [
+        "tools"
+      ],
+      "icon": "/apps/hyborisk-t12-sheet/icon.svg",
+      "manifestUrl": "/apps/hyborisk-t12-sheet/manifest.json",
+      "deploymentProfiles": [
+        "vtt"
+      ]
     }
   ]
 }

@@ -34,6 +34,15 @@ if(indexedDB.databases){
   indexedDB.databases=async()=> (await list()).filter(x=>x.name.startsWith(prefix)).map(x=>({...x,name:x.name.slice(prefix.length)}));
 }
 const root=new URL('./',document.baseURI);
+window.prepareLocalApp=async manifest=>{
+  const url=new URL(manifest,root);
+  if(!url.href.startsWith(root.href))return;
+  const match=/^apps\/(vellum-editor|hyborisk-t12-sheet)\/manifest\.json$/.exec(url.href.slice(root.href.length));
+  if(!match)return;
+  if(!navigator.serviceWorker?.controller)throw Error('Wait for offline access to be ready before installing this app.');
+  const response=await fetch(new URL('_install/'+match[1],root));
+  if(!response.ok)throw Error('Offline download failed. Check storage and connectivity, then retry.');
+};
 // Install in the background, without delaying desktop startup.
 document.addEventListener('DOMContentLoaded',()=>{
   const startup=window.VellumSafeStartup;

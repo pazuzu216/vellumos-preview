@@ -1,0 +1,23 @@
+{
+    "schema": "vellum-effect-pack.v1",
+    "id": "aurora-bloom",
+    "name": "Aurora Bloom",
+    "passes": [
+        {
+            "id": "aurora-wash",
+            "input": "source",
+            "fragment": "aurora-pass0.frag",
+            "uniforms": {
+                "uWashStrength": 0.22
+            }
+        },
+        {
+            "id": "aurora-composite",
+            "input": "previous",
+            "fragment": "aurora-pass1.frag",
+            "uniforms": {
+                "uBlend": 0.55
+            }
+        }
+    ]
+}

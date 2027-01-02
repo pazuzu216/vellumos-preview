@@ -1,0 +1,21 @@
+{
+  "name": "Local Dice Roller",
+  "version": "1.0.0",
+  "description": "Roll dice locally with modifiers and a private history. No TSim verification.",
+  "icon": "./icon.svg",
+  "url": "./index.html",
+  "permissions": [],
+  "windowPrefs": {
+    "width": 500,
+    "height": 520
+  },
+  "minSize": {
+    "width": 360,
+    "height": 320
+  },
+  "author": "Gisle Kirkhaug",
+  "license": "GPL 3.0",
+  "categories": [
+    "tools"
+  ]
+}

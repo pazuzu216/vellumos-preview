@@ -24169,12 +24169,12 @@ function createAppHostInstance(app, hostOptions) {
             var expectedEditorPath = new URL(expectedEditorUrl, window.location.href).pathname;
             var editorIsPackaged = currentEditorPath.indexOf('/_vfs/') !== -1 || currentEditorPath.indexOf('/_vfsu/') !== -1;
             if (!editorIsPackaged && currentEditorPath !== expectedEditorPath) {
-                app.url = 'test-apps/vellum-editor/index.html';
+                app.url = expectedEditorUrl;
                 launchUrl = buildAppLaunchUrlWithMdvcContext(app.url);
                 emitAppLaunchDebug(app, 'launch-url-corrected', launchUrl);
             }
         } catch (e) {
-            app.url = 'test-apps/vellum-editor/index.html';
+            app.url = getVellumEditorLaunchUrl();
             launchUrl = buildAppLaunchUrlWithMdvcContext(app.url);
         }
     }
@@ -40549,9 +40549,9 @@ function isVellumEditorApp(app) {
 
 function getVellumEditorLaunchUrl() {
     try {
-        return String(new URL('test-apps/vellum-editor/index.html', window.location.href).href);
+        return new URL('/apps/vellum-editor/index.html', document.baseURI).href;
     } catch (e) {
-        return 'test-apps/vellum-editor/index.html';
+        return '/apps/vellum-editor/index.html';
     }
 }
 
@@ -40573,7 +40573,7 @@ function getForcedManifestUrlForApp(app) {
             return '/apps/vellum-iptv/manifest.json';
         }
         if (launchKey.indexOf('vellum-editor') !== -1 || launchKey.indexOf('vellumos editor') !== -1) {
-            return 'test-apps/vellum-editor-manifest.json';
+            return '/apps/vellum-editor/manifest.json';
         }
     } catch (e) {}
     return String((app && app.manifestUrl) || '').trim();

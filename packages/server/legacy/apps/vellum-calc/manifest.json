@@ -1,0 +1,28 @@
+{
+  "name": "VellumOS Calc",
+  "version": "1.2.1",
+  "description": "Work with ODS and CSV spreadsheets, formulas and formatting.",
+  "icon": "./icon.svg",
+  "url": "./index.html",
+  "permissions": [
+    "storage",
+    "vfs"
+  ],
+  "windowPrefs": {
+    "width": 1100,
+    "height": 740
+  },
+  "minSize": {
+    "width": 360,
+    "height": 320
+  },
+  "author": "Gisle Kirkhaug",
+  "license": "GPL 3.0",
+  "categories": [
+    "tools"
+  ],
+  "fileTypes": [
+    ".ods",
+    ".csv"
+  ]
+}

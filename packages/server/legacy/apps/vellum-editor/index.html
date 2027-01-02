@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VellumOS Editor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="menubar" aria-label="Application menu">
+      <div class="menu-group">
+        <button type="button" class="menu-button" aria-haspopup="true" aria-expanded="false">File</button>
+        <div class="menu-dropdown" role="menu" hidden>
+          <button type="button" role="menuitem" data-menu-command="newFile"><span>New File</span><kbd>Ctrl+N</kbd></button>
+          <button type="button" role="menuitem" data-menu-command="newOdtDocument">New ODT Document</button>
+          <button type="button" role="menuitem" data-menu-command="open"><span>Open File</span><kbd>Ctrl+O</kbd></button>
+          <button type="button" role="menuitem" data-menu-command="openPath">Open Path</button>
+          <button type="button" role="menuitem" data-menu-command="save"><span>Save</span><kbd>Ctrl+S</kbd></button>
+          <button type="button" role="menuitem" data-menu-command="saveAs"><span>Save As</span><kbd>Ctrl+Shift+S</kbd></button>
+          <button type="button" role="menuitem" data-menu-command="saveAll"><span>Save All</span><kbd>Ctrl+Alt+S</kbd></button>
+          <button type="button" role="menuitem" data-menu-command="closeTab"><span>Close Tab</span><kbd>Ctrl+W</kbd></button>
+          <button type="button" role="menuitem" data-menu-command="closeOthers">Close Other Tabs</button>
+          <button type="button" role="menuitem" data-menu-command="download">Download Copy</button>
+          <button type="button" role="menuitem" data-menu-command="revertSaved">Revert Active Tab</button>
+          <button type="button" role="menuitem" data-menu-command="copyPath">Copy Active Path</button>
+          <div class="menu-separator" role="separator"></div>
+          <div class="menu-section-title">Recent</div>
+          <div id="recentMenuList" class="menu-recent-list"></div>
+        </div>
+      </div>
+      <div class="menu-group">
+        <button type="button" class="menu-button" aria-haspopup="true" aria-expanded="false">Edit</button>
+        <div class="menu-dropdown" role="menu" hidden>
+          <button type="button" role="menuitem" data-menu-command="undo"><span>Undo</span><kbd>Ctrl+Z</kbd></button>
+          <button type="button" role="menuitem" data-menu-command="redo"><span>Redo</span><kbd>Ctrl+Y</kbd></button>
+          <div class="menu-separator" role="separator"></div>
+          <button type="button" role="menuitem" data-menu-command="cut"><span>Cut</span><kbd>Ctrl+X</kbd></button>
+          <button type="button" role="menuitem" data-menu-command="copy"><span>Copy</span><kbd>Ctrl+C</kbd></button>
+          <button type="button" role="menuitem" data-menu-command="paste"><span>Paste</span><kbd>Ctrl+V</kbd></button>
+          <button type="button" role="menuitem" data-menu-command="selectAll"><span>Select All</span><kbd>Ctrl+A</kbd></button>
+          <div class="menu-separator" role="separator"></div>
+          <button type="button" role="menuitem" data-menu-command="find"><span>Find</span><kbd>Ctrl+F</kbd></button>
+          <button type="button" role="menuitem" data-menu-command="findReplace"><span>Find/Replace</span><kbd>Ctrl+H</kbd></button>
+          <button type="button" role="menuitem" data-menu-command="suggestions"><span>Suggestions</span><kbd>Ctrl+Space</kbd></button>
+          <button type="button" role="menuitem" data-menu-command="synonyms">Synonyms</button>
+        </div>
+      </div>
+      <div class="menu-group">
+        <button type="button" class="menu-button" aria-haspopup="true" aria-expanded="false">Workspace</button>
+        <div class="menu-dropdown" role="menu" hidden>
+          <button type="button" role="menuitem" data-menu-command="openMainWorkspace">Open Main</button>
+          <button type="button" role="menuitem" data-menu-command="openRemoteWorkspace">Open Remote</button>
+          <button type="button" role="menuitem" data-menu-command="openAppProject">Open App Project</button>
+          <button type="button" role="menuitem" data-menu-command="openWorkspace">Open Workspace</button>
+          <button type="button" role="menuitem" data-menu-command="refreshWorkspace">Refresh Workspace</button>
+          <button type="button" role="menuitem" data-menu-command="refreshBranch">Refresh Branch</button>
+          <button type="button" role="menuitem" data-menu-command="revealActiveFile">Reveal Active File</button>
+          <button type="button" role="menuitem" data-menu-command="collapseAll">Collapse All</button>
+          <button type="button" role="menuitem" data-menu-command="toggleSidebar">Toggle Sidebar</button>
+          <div class="menu-separator" role="separator"></div>
+          <button type="button" role="menuitem" data-menu-command="projectOverview">Project Overview</button>
+          <button type="button" role="menuitem" data-menu-command="validateProject">Validate Project</button>
+          <button type="button" role="menuitem" data-menu-command="openProjectManifest">Open Manifest</button>
+          <button type="button" role="menuitem" data-menu-command="refreshProject">Refresh Project</button>
+          <button type="button" role="menuitem" data-menu-command="syncPackageFiles">Sync package.files</button>
+          <button type="button" role="menuitem" data-menu-command="openAppEntry">Open App Entry</button>
+          <button type="button" role="menuitem" data-menu-command="previewAppEntry">Preview App Entry</button>
+          <button type="button" role="menuitem" data-menu-command="bumpProjectVersion">Bump Version</button>
+          <div class="menu-separator" role="separator"></div>
+          <button type="button" role="menuitem" data-menu-command="newFile">New File</button>
+          <button type="button" role="menuitem" data-menu-command="newFolder">New Folder</button>
+          <button type="button" role="menuitem" data-menu-command="renameFile">Rename File</button>
+          <button type="button" role="menuitem" data-menu-command="deleteFile">Delete File</button>
+          <div class="menu-separator" role="separator"></div>
+          <button type="button" role="menuitem" data-menu-command="quickOpen"><span>Quick Open</span><kbd>Ctrl+P</kbd></button>
+          <button type="button" role="menuitem" data-menu-command="commandPalette"><span>Command Palette</span><kbd>Ctrl+Shift+P</kbd></button>
+          <button type="button" role="menuitem" data-menu-command="searchWorkspace"><span>Search Workspace</span><kbd>Ctrl+Shift+F</kbd></button>
+        </div>
+      </div>
+      <div class="menu-group">
+        <button type="button" class="menu-button" aria-haspopup="true" aria-expanded="false">Tools</button>
+        <div class="menu-dropdown" role="menu" hidden>
+          <button type="button" role="menuitem" data-menu-command="formatDocument">Format Document</button>
+          <button type="button" role="menuitem" data-menu-command="formatJson">Format JSON</button>
+          <button type="button" role="menuitem" data-menu-command="validate">Validate</button>
+          <button type="button" role="menuitem" data-menu-command="writing">Writing</button>
+          <button type="button" role="menuitem" data-menu-command="synonyms">Synonyms for Selection</button>
+          <button type="button" role="menuitem" data-menu-command="problems">Problems</button>
+          <button type="button" role="menuitem" data-menu-command="diff">Diff</button>
+          <button type="button" role="menuitem" data-menu-command="compareSaved">Compare With Saved</button>
+          <button type="button" role="menuitem" data-menu-command="compareDisk">Compare With Disk</button>
+          <button type="button" role="menuitem" data-menu-command="preview">Preview</button>
+          <div class="menu-separator" role="separator"></div>
+          <button type="button" role="menuitem" data-menu-command="gotoLine"><span>Go To Line</span><kbd>Ctrl+G</kbd></button>
+          <button type="button" role="menuitem" data-menu-command="trimWhitespace">Trim Trailing Whitespace</button>
+          <button type="button" role="menuitem" data-menu-command="sortLines">Sort Selected Lines</button>
+          <div class="menu-separator" role="separator"></div>
+          <button type="button" role="menuitem" data-menu-command="settings">Settings</button>
+        </div>
+      </div>
+      <div class="menu-group">
+        <button type="button" class="menu-button" aria-haspopup="true" aria-expanded="false">Help</button>
+        <div class="menu-dropdown" role="menu" hidden>
+          <button type="button" role="menuitem" data-menu-command="shortcuts">Keyboard Shortcuts</button>
+          <button type="button" role="menuitem" data-menu-command="about">About VellumOS Editor</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="editor-toolbar" aria-label="Editor quick actions">
+      <div class="root-badge" id="rootBadge">No workspace</div>
+      <button type="button" data-menu-command="toggleSidebar">Files</button>
+      <button type="button" data-menu-command="openMainWorkspace">Open Main</button>
+      <button type="button" data-menu-command="openRemoteWorkspace">Open Remote</button>
+      <button type="button" data-menu-command="openAppProject">Open App Project</button>
+      <span class="toolbar-separator" aria-hidden="true"></span>
+      <button type="button" data-menu-command="save">Save</button>
+      <button type="button" data-menu-command="saveAll">Save All</button>
+      <button type="button" data-menu-command="newOdtDocument">New ODT</button>
+      <button type="button" data-menu-command="compareDisk">Compare Disk</button>
+      <span class="toolbar-spacer" aria-hidden="true"></span>
+      <button type="button" data-menu-command="quickOpen">Quick Open</button>
+      <button type="button" data-menu-command="searchWorkspace">Search</button>
+      <button type="button" data-menu-command="problems">Problems</button>
+      <button type="button" data-menu-command="projectOverview">Project</button>
+    </div>
+
+    <main class="workspace">
+      <nav class="activity-bar" aria-label="Editor panels">
+        <button type="button" data-activity-panel="explorer" title="Explorer">Files</button>
+        <button type="button" data-activity-panel="search" title="Search workspace">Search</button>
+        <button type="button" data-activity-panel="problems" title="Problems">Problems</button>
+        <button type="button" data-activity-panel="project" title="Project">Project</button>
+        <button type="button" data-activity-panel="writing" title="Writing">Writing</button>
+        <button type="button" data-activity-panel="settings" title="Settings">Settings</button>
+      </nav>
+      <aside class="workspace-panel" id="workspacePanel" aria-label="Workspace files">
+        <div class="panel-top">
+          <div class="panel-title">
+            <span>Workspace</span>
+            <small id="workspaceRootLabel">No workspace</small>
+          </div>
+          <div class="panel-actions">
+            <button type="button" id="openWorkspaceBtn" title="Open workspace">Open</button>
+            <button type="button" id="refreshWorkspaceBtn" title="Refresh workspace">Refresh</button>
+            <button type="button" id="minimizeWorkspaceBtn" class="workspace-collapse-button" title="Collapse workspace panel" aria-label="Collapse workspace panel">Collapse</button>
+          </div>
+        </div>
+        <div class="workspace-actions">
+          <button type="button" id="newFileBtn">New File</button>
+          <button type="button" id="newFolderBtn">New Folder</button>
+          <button type="button" id="refreshBranchBtn" title="Refresh selected folder">Refresh Branch</button>
+        </div>
+        <div class="workspace-filters">
+          <input type="search" id="workspaceFilterInput" placeholder="Filter tree..." spellcheck="false" autocomplete="off">
+          <select id="workspaceTypeFilter" title="Filter by file type">
+            <option value="all">All</option>
+            <option value="text">Text</option>
+            <option value="json">JSON</option>
+            <option value="markdown">Markdown</option>
+            <option value="javascript">JavaScript</option>
+            <option value="css">CSS</option>
+            <option value="html">HTML</option>
+            <option value="xml">XML</option>
+            <option value="yaml">YAML</option>
+            <option value="log">Log</option>
+          </select>
+        </div>
+        <div id="workspaceTree" class="workspace-tree" role="tree" aria-label="Workspace file tree">
+          <div class="empty-state">Open a `main:/` or `remote:/` workspace.</div>
+        </div>
+      </aside>
+
+      <section class="editor-column">
+        <div id="tabBar" class="tab-bar" role="tablist" aria-label="Open files"></div>
+
+        <div class="find-panel" id="findPanel" hidden>
+          <input type="search" id="findInput" placeholder="Find" spellcheck="false" autocomplete="off">
+          <input type="text" id="replaceInput" placeholder="Replace" spellcheck="false" autocomplete="off">
+          <label class="find-toggle"><input type="checkbox" id="findCaseToggle"> Case</label>
+          <button type="button" id="findPrevBtn">Prev</button>
+          <button type="button" id="findNextBtn">Next</button>
+          <button type="button" id="replaceBtn">Replace</button>
+          <button type="button" id="replaceAllBtn">All</button>
+          <button type="button" id="closeFindBtn" aria-label="Close find">Close</button>
+        </div>
+
+        <div class="editor-wrap" id="editorWrap">
+          <div id="documentToolbar" class="document-toolbar document-ribbon" aria-label="Document tools" hidden>
+            <div class="document-ribbon-tabs" aria-label="Document ribbon groups">
+              <span>Home</span>
+              <span>Insert</span>
+              <span>Layout</span>
+              <span>Review</span>
+              <span>Object/Table</span>
+            </div>
+            <div class="document-ribbon-row">
+              <div class="document-tool-group">
+                <label class="document-tool-label" for="docStyleSelect">Style</label>
+                <select id="docStyleSelect" title="Paragraph style">
+                  <option value="P">Paragraph</option>
+                  <option value="TITLE">Title</option>
+                  <option value="H1">Heading 1</option>
+                  <option value="H2">Heading 2</option>
+                  <option value="H3">Heading 3</option>
+                  <option value="QUOTE">Quote</option>
+                  <option value="CODE">Code</option>
+                  <option value="CAPTION">Caption</option>
+                </select>
+              </div>
+              <div class="document-tool-group document-font-group">
+                <label class="document-tool-label" for="docFontFamilySelect">Font</label>
+                <select id="docFontFamilySelect" class="document-font-input" title="Font family"></select>
+                <span id="docFontStatusText" class="document-chip" aria-live="polite"></span>
+              </div>
+              <div class="document-tool-group">
+                <label class="document-tool-label" for="docFontSizeInput">Size</label>
+                <input id="docFontSizeInput" class="document-size-input" type="text" inputmode="decimal" value="12" spellcheck="false" autocomplete="off" title="Font size">
+                <select id="docFontSizeUnitSelect" class="document-unit-select" title="Font size unit">
+                  <option value="pt" selected>pt</option>
+                  <option value="px">px</option>
+                </select>
+              </div>
+              <span id="documentWarningText" class="document-warning document-chip"></span>
+              <span id="docReviewStatusText" class="document-chip">0 words</span>
+              <button type="button" id="docMoreToolsBtn" class="subtle-button document-more-tools" aria-expanded="false" title="Show more document tools">More</button>
+            </div>
+            <div class="document-ribbon-row document-ribbon-row-secondary">
+              <div class="document-tool-group document-button-group">
+                <button type="button" data-doc-command="bold" title="Bold"><strong>B</strong></button>
+                <button type="button" data-doc-command="italic" title="Italic"><em>I</em></button>
+                <button type="button" data-doc-command="underline" title="Underline"><u>U</u></button>
+                <input type="color" id="docTextColorInput" value="#17202a" title="Text color">
+              </div>
+              <div class="document-tool-group document-button-group">
+                <button type="button" data-doc-command="justifyLeft" title="Align left">Left</button>
+                <button type="button" data-doc-command="justifyCenter" title="Align center">Center</button>
+                <button type="button" data-doc-command="justifyRight" title="Align right">Right</button>
+              </div>
+              <div class="document-tool-group document-button-group">
+                <button type="button" data-doc-command="insertUnorderedList" title="Bullets">Bullets</button>
+                <button type="button" data-doc-command="insertOrderedList" title="Numbered list">Numbered</button>
+                <button type="button" data-doc-command="outdent" title="Outdent">Outdent</button>
+                <button type="button" data-doc-command="indent" title="Indent">Indent</button>
+              </div>
+              <div class="document-tool-group document-paragraph-group">
+                <label class="document-tool-label" for="docLineHeightSelect">Para</label>
+                <select id="docLineHeightSelect" title="Line spacing">
+                  <option value="">Line</option>
+                  <option value="1.15">1.15</option>
+                  <option value="1.5">1.5</option>
+                  <option value="2">2.0</option>
+                </select>
+                <input id="docSpacingBeforeInput" class="document-mini-input" type="number" min="0" max="72" step="1" placeholder="Before" title="Space before in pt">
+                <input id="docSpacingAfterInput" class="document-mini-input" type="number" min="0" max="72" step="1" placeholder="After" title="Space after in pt">
+                <input id="docIndentInput" class="document-mini-input" type="number" min="0" max="120" step="1" placeholder="Indent" title="Left indent in pt">
+                <input id="docHangingIndentInput" class="document-mini-input" type="number" min="-72" max="72" step="1" placeholder="Hang" title="Hanging/text indent in pt">
+              </div>
+              <div class="document-tool-group">
+                <button type="button" id="docInsertImageBtn" title="Insert image">Image</button>
+                <button type="button" id="docInsertTableBtn" title="Insert table">Table</button>
+                <button type="button" id="docCaptionBtn" title="Add or edit caption">Caption</button>
+                <button type="button" id="docInsertFootnoteBtn" title="Insert footnote">Footnote</button>
+                <button type="button" id="docAddCommentBtn" title="Add review comment">Comment</button>
+                <button type="button" id="docPrintBtn" title="Print or save PDF">Print/PDF</button>
+              </div>
+              <div class="document-tool-group document-page-group">
+                <label class="document-tool-label" for="docPageSizeSelect">Page</label>
+                <select id="docPageSizeSelect" title="Page size">
+                  <option value="A4">A4</option>
+                  <option value="Letter">Letter</option>
+                </select>
+                <select id="docPageOrientationSelect" title="Page orientation">
+                  <option value="portrait">Portrait</option>
+                  <option value="landscape">Landscape</option>
+                </select>
+                <button type="button" id="docMarginsBtn" title="Page margins">Margins</button>
+                <button type="button" id="docPageBreakBtn" title="Insert page break">Page Break</button>
+                <button type="button" id="docSectionBreakBtn" title="Insert section break">Section</button>
+                <select id="docColumnsSelect" title="Section columns">
+                  <option value="1">1 col</option>
+                  <option value="2">2 col</option>
+                  <option value="3">3 col</option>
+                </select>
+              </div>
+              <div class="document-tool-group">
+                <label class="document-tool-label" for="docZoomSelect">Zoom</label>
+                <select id="docZoomSelect" title="Document zoom">
+                  <option value="0.75">75%</option>
+                  <option value="1" selected>100%</option>
+                  <option value="1.25">125%</option>
+                  <option value="1.5">150%</option>
+                </select>
+              </div>
+              <div class="document-tool-group document-object-group">
+                <label class="document-tool-label" for="docObjectWidthInput">Obj</label>
+                <input id="docObjectWidthInput" class="document-dim-input" type="number" min="10" max="2000" step="1" placeholder="W" title="Object width in px">
+                <input id="docObjectHeightInput" class="document-dim-input" type="number" min="10" max="2000" step="1" placeholder="H" title="Object height in px">
+                <select id="docObjectAlignSelect" title="Object alignment">
+                  <option value="left">Left</option>
+                  <option value="center">Center</option>
+                  <option value="right">Right</option>
+                </select>
+                <select id="docObjectWrapSelect" title="Text wrap">
+                  <option value="inline">Inline</option>
+                  <option value="square">Square</option>
+                  <option value="top-bottom">Top/Bottom</option>
+                </select>
+                <input id="docObjectAltInput" class="document-alt-input" type="text" placeholder="Alt text" spellcheck="true" autocomplete="off" title="Image alt text">
+                <button type="button" id="docObjectFitWidthBtn" title="Fit selected object to page width">Fit</button>
+                <button type="button" id="docObjectOriginalBtn" title="Use image original size">Original</button>
+                <button type="button" id="docBringForwardBtn" title="Move object earlier">Bring</button>
+                <button type="button" id="docSendBackwardBtn" title="Move object later">Send</button>
+                <button type="button" id="docObjectRemoveBtn" title="Remove selected object">Remove</button>
+                <button type="button" id="docTableAddRowBtn" title="Add table row">+Row</button>
+                <button type="button" id="docTableAddColumnBtn" title="Add table column">+Col</button>
+                <button type="button" id="docTableDeleteRowBtn" title="Delete table row">-Row</button>
+                <button type="button" id="docTableDeleteColumnBtn" title="Delete table column">-Col</button>
+                <button type="button" id="docTableMergeBtn" title="Merge selected cell with the next cell">Merge</button>
+                <button type="button" id="docTableSplitBtn" title="Split selected merged cell">Split</button>
+                <input type="color" id="docTableCellColorInput" value="#ffffff" title="Cell background">
+                <input id="docTablePaddingInput" class="document-dim-input" type="number" min="0" max="48" step="1" placeholder="Pad" title="Cell padding in px">
+                <button type="button" id="docTableBorderBtn" title="Toggle cell border">Border</button>
+                <button type="button" id="docTableDeleteBtn" title="Delete selected table">Delete</button>
+              </div>
+            </div>
+            <input type="file" id="documentImageInput" accept="image/*" hidden>
+          </div>
+          <div id="documentHost" class="document-host" hidden>
+            <aside id="documentInspector" class="document-inspector" aria-label="Document inspector">
+              <div class="document-inspector-tabs">
+                <button type="button" data-doc-inspector-tab="styles" class="active">Styles</button>
+                <button type="button" data-doc-inspector-tab="paragraph">Paragraph</button>
+                <button type="button" data-doc-inspector-tab="page">Page</button>
+                <button type="button" data-doc-inspector-tab="object">Object</button>
+                <button type="button" data-doc-inspector-tab="table">Table</button>
+                <button type="button" data-doc-inspector-tab="review">Review</button>
+              </div>
+              <section id="docInspectorStyles" class="document-inspector-panel">
+                <div class="document-inspector-title">Styles</div>
+                <div id="docStyleSummary" class="document-inspector-summary">Select a style to edit it.</div>
+                <div class="document-style-grid">
+                  <label>Font <select id="docStyleFontSelect"></select></label>
+                  <label>Size <input id="docStyleSizeInput" type="number" min="6" max="144" step="0.5"></label>
+                  <label>Color <input id="docStyleColorInput" type="color" value="#17202a"></label>
+                  <label>Line <select id="docStyleLineHeightSelect"><option value="">Default</option><option value="1">1.0</option><option value="1.15">1.15</option><option value="1.5">1.5</option><option value="2">2.0</option></select></label>
+                  <label>Before <input id="docStyleBeforeInput" type="number" min="0" max="96" step="1"></label>
+                  <label>After <input id="docStyleAfterInput" type="number" min="0" max="96" step="1"></label>
+                  <label>Indent <input id="docStyleIndentInput" type="number" min="0" max="160" step="1"></label>
+                  <div class="document-style-toggles">
+                    <label><input id="docStyleBoldToggle" type="checkbox"> Bold</label>
+                    <label><input id="docStyleItalicToggle" type="checkbox"> Italic</label>
+                  </div>
+                </div>
+                <div class="document-inspector-actions document-inspector-actions-wide">
+                  <button type="button" id="docStyleApplyBtn">Apply</button>
+                  <button type="button" id="docStyleUpdateBtn">Update From Selection</button>
+                  <button type="button" id="docStyleApplyAllBtn">Apply to All</button>
+                  <button type="button" id="docStyleResetBtn">Reset</button>
+                  <button type="button" id="docStyleEditBtn">Advanced CSS</button>
+                </div>
+                <div class="document-inspector-title">Navigator</div>
+                <div class="document-inspector-actions document-outline-actions">
+                  <button type="button" id="docOutlineMoveUpBtn">Move Up</button>
+                  <button type="button" id="docOutlineMoveDownBtn">Move Down</button>
+                  <button type="button" id="docOutlineDuplicateBtn">Duplicate</button>
+                  <button type="button" id="docOutlineDeleteBtn">Delete</button>
+                  <button type="button" id="docInsertTocBtn">Insert TOC</button>
+                </div>
+                <div id="docOutlineList" class="document-outline-list"></div>
+              </section>
+              <section id="docInspectorParagraph" class="document-inspector-panel" hidden>
+                <label>Line spacing <select id="docInspectorLineHeightSelect"><option value="">Default</option><option value="1.15">1.15</option><option value="1.5">1.5</option><option value="2">2.0</option></select></label>
+                <label>Before <input id="docInspectorSpacingBeforeInput" type="number" min="0" max="72" step="1"></label>
+                <label>After <input id="docInspectorSpacingAfterInput" type="number" min="0" max="72" step="1"></label>
+                <label>Indent <input id="docInspectorIndentInput" type="number" min="0" max="120" step="1"></label>
+                <label>Hanging <input id="docInspectorHangingIndentInput" type="number" min="-72" max="72" step="1"></label>
+              </section>
+              <section id="docInspectorPage" class="document-inspector-panel" hidden>
+                <label>Header <input id="docHeaderInput" type="text" spellcheck="true" autocomplete="off"></label>
+                <label>Footer <input id="docFooterInput" type="text" spellcheck="true" autocomplete="off"></label>
+                <label>Columns <select id="docInspectorColumnsSelect"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+              </section>
+              <section id="docInspectorObject" class="document-inspector-panel" hidden>
+                <div class="document-inspector-title">Object</div>
+                <div id="docObjectSummary" class="document-inspector-summary">No object selected</div>
+                <div class="document-object-panel">
+                  <label>Width <input id="docObjectPanelWidthInput" type="number" min="10" max="2000" step="1"></label>
+                  <label>Height <input id="docObjectPanelHeightInput" type="number" min="10" max="2000" step="1"></label>
+                  <label class="document-panel-check"><input id="docObjectLockRatioToggle" type="checkbox" checked> Lock ratio</label>
+                  <label>Align <select id="docObjectPanelAlignSelect"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></label>
+                  <label>Wrap <select id="docObjectPanelWrapSelect"><option value="inline">Inline</option><option value="square">Square</option><option value="top-bottom">Top/Bottom</option></select></label>
+                  <label>Alt text <input id="docObjectPanelAltInput" type="text" spellcheck="true" autocomplete="off"></label>
+                </div>
+                <div class="document-inspector-actions document-inspector-actions-wide">
+                  <button type="button" id="docObjectPanelApplyBtn">Apply</button>
+                  <button type="button" id="docObjectPanelFitWidthBtn">Fit Page Width</button>
+                  <button type="button" id="docObjectPanelOriginalBtn">Original Size</button>
+                  <button type="button" id="docObjectPanelCaptionBtn">Caption</button>
+                  <button type="button" id="docObjectPanelRemoveBtn">Remove</button>
+                </div>
+              </section>
+              <section id="docInspectorTable" class="document-inspector-panel" hidden>
+                <div class="document-inspector-title">Table</div>
+                <div id="docTableSummary" class="document-inspector-summary">No table selected</div>
+                <div id="docTableCellSummary" class="document-inspector-summary">No cell selected</div>
+                <div class="document-table-panel">
+                  <label>Cell align <select id="docTableCellAlignSelect"><option value="">Default</option><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></label>
+                  <label>Vertical <select id="docTableCellVAlignSelect"><option value="">Default</option><option value="top">Top</option><option value="middle">Middle</option><option value="bottom">Bottom</option></select></label>
+                  <label>Background <input id="docTableCellColorPanelInput" type="color" value="#ffffff"></label>
+                  <label>Padding <input id="docTablePaddingPanelInput" type="number" min="0" max="48" step="1"></label>
+                  <label class="document-panel-check"><input id="docTableHeaderRowToggle" type="checkbox"> Header row</label>
+                  <label>Style <select id="docTableStyleSelect"><option value="plain">Plain</option><option value="header">Header Row</option><option value="banded">Banded Rows</option></select></label>
+                </div>
+                <div class="document-inspector-actions document-inspector-actions-wide">
+                  <button type="button" id="docTableCellApplyBtn">Apply Cell</button>
+                  <button type="button" id="docTableBorderPanelBtn">Border</button>
+                  <button type="button" id="docTablePanelAddRowBtn">+Row</button>
+                  <button type="button" id="docTablePanelAddColumnBtn">+Col</button>
+                  <button type="button" id="docTablePanelDeleteRowBtn">-Row</button>
+                  <button type="button" id="docTablePanelDeleteColumnBtn">-Col</button>
+                  <button type="button" id="docTablePanelMergeBtn">Merge</button>
+                  <button type="button" id="docTablePanelSplitBtn">Split</button>
+                  <button type="button" id="docTablePanelDeleteBtn">Delete Table</button>
+                </div>
+              </section>
+              <section id="docInspectorReviewPanel" class="document-inspector-panel" hidden>
+                <div class="document-inspector-title">Footnotes</div>
+                <div id="docFootnoteList" class="document-review-list"></div>
+                <div class="document-inspector-title">Comments</div>
+                <div id="docCommentList" class="document-review-list"></div>
+                <div class="document-inspector-title">Compatibility</div>
+                <div id="docCompatList" class="document-review-list"></div>
+              </section>
+              <div id="docInspectorReview" class="document-review-summary">0 words</div>
+            </aside>
+            <article id="documentEditor" class="document-editor" contenteditable="true" spellcheck="true" aria-label="ODT document editor"></article>
+            <div id="docObjectResizeHandle" class="doc-object-resize-handle" hidden></div>
+          </div>
+          <div id="editor" class="monaco-host" role="application" aria-label="Editor"></div>
+          <div id="monacoError" class="monaco-error" hidden></div>
+        </div>
+
+        <footer class="statusbar">
+          <div class="status-main">
+            <span class="dirty-dot" id="dirtyDot" aria-hidden="true"></span>
+            <span class="path-label" id="pathLabel">No file selected</span>
+            <span class="save-status" id="saveStatusText">No file</span>
+            <span id="statusText">Ready.</span>
+            <span id="validationText"></span>
+            <span class="schema-status" id="schemaStatusText"></span>
+          </div>
+          <label class="compact-control status-control">
+            <span>Language</span>
+            <select id="languageSelect">
+              <option value="plaintext">Text</option>
+              <option value="markdown">Markdown</option>
+              <option value="json">JSON</option>
+              <option value="javascript">JavaScript</option>
+              <option value="css">CSS</option>
+              <option value="html">HTML</option>
+              <option value="xml">XML</option>
+              <option value="yaml">YAML</option>
+              <option value="csv">CSV</option>
+              <option value="log">Log</option>
+            </select>
+          </label>
+          <label class="toggle-control status-control">
+            <input type="checkbox" id="autosaveToggle">
+            <span>Autosave</span>
+          </label>
+          <span id="metaText">Ln 1, Col 1</span>
+        </footer>
+      </section>
+
+      <aside class="side-panel" id="settingsPanel" hidden>
+        <div class="panel-header">
+          <h2>Settings</h2>
+          <button type="button" id="closeSettingsBtn" aria-label="Close settings">Close</button>
+        </div>
+        <label class="stacked-control">
+          <span>Profile</span>
+          <select id="profileSelect">
+            <option value="code">Code</option>
+            <option value="plain">Plain Writing</option>
+            <option value="accessibility">Accessibility</option>
+          </select>
+        </label>
+        <label class="stacked-control">
+          <span>Writing language</span>
+          <select id="writingLangSelect">
+            <option value="nb">Norwegian</option>
+            <option value="en">English</option>
+          </select>
+        </label>
+        <div class="switch-grid">
+          <label><input type="checkbox" id="softWrapToggle"> Soft wrap</label>
+          <label><input type="checkbox" id="spellcheckToggle"> Writing help</label>
+          <label><input type="checkbox" id="readableFontToggle"> Readable font</label>
+          <label><input type="checkbox" id="focusLineToggle"> Focus line</label>
+        </div>
+        <label class="stacked-control">
+          <span>Line height</span>
+          <input type="range" id="lineHeightRange" min="16" max="32" step="1">
+        </label>
+        <label class="stacked-control grow">
+          <span>User dictionary, one word per line</span>
+          <textarea id="dictionaryInput" spellcheck="false"></textarea>
+        </label>
+        <div class="panel-actions dictionary-actions">
+          <button type="button" id="saveDictionaryBtn">Save Dictionary</button>
+          <button type="button" id="importDictionaryBtn">Import Words</button>
+          <button type="button" id="exportDictionaryBtn">Export Words</button>
+          <input type="file" id="dictionaryImportInput" accept=".txt,text/plain" hidden>
+        </div>
+        <section class="recent-section">
+          <h3>Recent files</h3>
+          <div id="recentList" class="recent-list"></div>
+        </section>
+        <section class="draft-section">
+          <h3>Recovered drafts</h3>
+          <div id="draftList" class="draft-list"></div>
+        </section>
+      </aside>
+
+      <aside class="side-panel diff-panel" id="diffPanel" hidden>
+        <div class="panel-header">
+          <h2>Diff</h2>
+          <button type="button" id="closeDiffBtn" aria-label="Close diff">Close</button>
+        </div>
+        <div id="diffSummary" class="diff-summary"></div>
+        <div id="diffEditor" class="diff-editor" aria-label="Diff editor"></div>
+      </aside>
+
+      <aside class="side-panel preview-panel" id="previewPanel" hidden>
+        <div class="panel-header">
+          <h2>Preview</h2>
+          <div class="panel-actions">
+            <button type="button" id="refreshPreviewBtn">Refresh</button>
+            <button type="button" id="closePreviewBtn" aria-label="Close preview">Close</button>
+          </div>
+        </div>
+        <div id="previewOutput" class="preview-output"></div>
+      </aside>
+
+      <aside class="side-panel problems-panel" id="problemsPanel" hidden>
+        <div class="panel-header">
+          <h2>Problems</h2>
+          <button type="button" id="closeProblemsBtn" aria-label="Close problems">Close</button>
+        </div>
+        <div id="problemsList" class="problems-list"></div>
+      </aside>
+
+      <aside class="side-panel project-panel" id="projectPanel" hidden>
+        <div class="panel-header">
+          <h2>Project</h2>
+          <button type="button" id="closeProjectBtn" aria-label="Close project">Close</button>
+        </div>
+        <div class="project-actions">
+          <button type="button" id="projectRefreshBtn">Refresh</button>
+          <button type="button" id="projectValidateBtn">Validate</button>
+          <button type="button" id="projectOpenManifestBtn">Open Manifest</button>
+          <button type="button" id="projectOpenEntryBtn">Open Entry</button>
+          <button type="button" id="projectPreviewAppBtn">Preview App</button>
+        </div>
+        <label class="stacked-control project-filter">
+          <span>package.files sync</span>
+          <select id="projectSyncFilter">
+            <option value="all">All package files</option>
+            <option value="app">App files only</option>
+            <option value="vendor">Vendor/assets only</option>
+          </select>
+        </label>
+        <div class="project-actions">
+          <button type="button" id="projectSyncFilesBtn">Preview Sync</button>
+          <button type="button" id="projectBumpVersionBtn">Bump Version</button>
+          <button type="button" id="projectUpdateCatalogBtn">Update Catalog Version</button>
+        </div>
+        <div id="projectSummary" class="project-summary"></div>
+        <section id="projectSyncSection" class="project-sync-section" hidden>
+          <h3>package.files preview</h3>
+          <div id="projectSyncList" class="project-sync-list"></div>
+          <button type="button" id="projectApplySyncBtn">Apply Preview To Manifest</button>
+        </section>
+        <section class="project-issues-section">
+          <h3>Project Problems</h3>
+          <div id="projectIssues" class="project-issues"></div>
+        </section>
+      </aside>
+
+      <aside class="side-panel writing-panel" id="writingPanel" hidden>
+        <div class="panel-header">
+          <h2>Writing</h2>
+          <button type="button" id="closeWritingBtn" aria-label="Close writing">Close</button>
+        </div>
+        <div class="writing-controls">
+          <label><input type="checkbox" id="writingEnabledToggle"> Writing help</label>
+          <select id="writingPanelLangSelect" aria-label="Writing language">
+            <option value="nb">Norwegian</option>
+            <option value="en">English</option>
+          </select>
+          <button type="button" id="writingRefreshBtn">Refresh</button>
+        </div>
+        <div id="writingSummary" class="writing-summary">Writing help</div>
+        <section class="synonym-section" aria-label="Synonyms">
+          <div class="synonym-row">
+            <input type="search" id="synonymInput" placeholder="Synonyms..." spellcheck="false" autocomplete="off">
+            <button type="button" id="synonymLookupBtn">Find</button>
+          </div>
+          <div id="synonymStatus" class="synonym-status">Select or type a word.</div>
+          <div id="synonymResults" class="synonym-results"></div>
+          <div id="synonymTree" class="synonym-tree" aria-label="Synonym tree"></div>
+        </section>
+        <div id="writingIssuesList" class="writing-list"></div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="floating-panel" id="quickPanel" hidden>
+    <div class="floating-header">
+      <strong id="quickTitle">Quick Open</strong>
+      <button type="button" id="closeQuickBtn">Close</button>
+    </div>
+    <input type="search" id="quickInput" placeholder="Type a file name..." spellcheck="false" autocomplete="off">
+    <div id="quickResults" class="quick-results"></div>
+  </div>
+
+  <div class="floating-panel search-panel" id="workspaceSearchPanel" hidden>
+    <div class="floating-header">
+      <strong>Search Workspace</strong>
+      <button type="button" id="closeWorkspaceSearchBtn">Close</button>
+    </div>
+    <div class="search-row">
+      <input type="search" id="workspaceSearchInput" placeholder="Search text..." spellcheck="false" autocomplete="off">
+      <button type="button" id="runWorkspaceSearchBtn">Search</button>
+    </div>
+    <div id="workspaceSearchResults" class="quick-results"></div>
+  </div>
+
+  <div class="floating-panel synonym-popup" id="synonymPopup" hidden>
+    <div class="floating-header">
+      <strong id="synonymPopupTitle">Synonyms</strong>
+      <button type="button" id="closeSynonymPopupBtn">Close</button>
+    </div>
+    <div id="synonymPopupStatus" class="synonym-status">Right-click a word and choose Synonyms.</div>
+    <div id="synonymPopupTree" class="synonym-tree" aria-label="Context synonym tree"></div>
+  </div>
+
+  <div class="context-menu" id="treeContextMenu" hidden>
+    <button type="button" data-tree-command="open">Open</button>
+    <button type="button" data-tree-command="refreshBranch">Refresh Branch</button>
+    <button type="button" data-tree-command="renameFile">Rename File</button>
+    <button type="button" data-tree-command="deleteFile">Delete File</button>
+    <button type="button" data-tree-command="copyPath">Copy Path</button>
+  </div>
+
+  <div class="modal-backdrop" id="pathModal" hidden>
+    <div class="modal modal-compact" role="dialog" aria-modal="true" aria-labelledby="pathModalTitle">
+      <h2 id="pathModalTitle">File action</h2>
+      <p id="pathModalText"></p>
+      <input type="text" id="pathModalInput" spellcheck="false" autocomplete="off">
+      <div class="modal-actions">
+        <button type="button" id="pathModalOkBtn">OK</button>
+        <button type="button" id="pathModalCancelBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="confirmModal" hidden>
+    <div class="modal modal-compact" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+      <h2 id="confirmModalTitle">Confirm</h2>
+      <p id="confirmModalText"></p>
+      <div class="modal-actions">
+        <button type="button" id="confirmModalOkBtn">Confirm</button>
+        <button type="button" id="confirmModalCancelBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="conflictModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="conflictModalTitle">
+      <h2 id="conflictModalTitle">File changed on disk</h2>
+      <p id="conflictModalText">The file changed outside this editor since it was opened.</p>
+      <div class="modal-actions">
+        <button type="button" id="conflictCompareBtn">Compare</button>
+        <button type="button" id="conflictReloadBtn">Reload Disk</button>
+        <button type="button" id="conflictKeepBtn">Keep Mine</button>
+        <button type="button" id="conflictCancelBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="closeModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="closeModalTitle">
+      <h2 id="closeModalTitle">Unsaved changes</h2>
+      <p id="closeModalText">One or more open files have unsaved changes.</p>
+      <div class="modal-actions">
+        <button type="button" id="closeSaveBtn">Save All</button>
+        <button type="button" id="closeDiscardBtn">Discard All</button>
+        <button type="button" id="closeCancelBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../audiobook-player-vellum/coc-app-sdk.js"></script>
+  <script src="vendor/fflate/fflate.js"></script>
+  <script src="vendor/fonts/google-font-catalog.js"></script>
+  <script src="vendor/monaco/vs/loader.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

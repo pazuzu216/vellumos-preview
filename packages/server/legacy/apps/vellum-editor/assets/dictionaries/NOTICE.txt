@@ -1,0 +1,22 @@
+VellumOS Editor local writing dictionaries.
+
+These dictionaries are bundled as Brotli-compressed JSON and lazy-loaded only when writing help needs the selected language.
+They are local app assets; the editor does not call an external spell service.
+
+nb-common.json.br is generated from @cspell/dict-nb-no 2.0.6, licensed GPL-3.0-or-later, with a small VellumOS domain-word supplement.
+See LICENSE-nb-no.txt.
+
+en-common.json.br is generated from @cspell/dict-en_us 4.4.33 (MIT), @cspell/dict-en-gb-mit 3.1.22 (MIT), dictionary-en 4.0.0 (MIT AND BSD), and word-list 4.1.0 (MIT), with a small VellumOS domain-word supplement.
+See LICENSE-en.txt.
+
+Generated counts: nb=749892, en=331657.
+Brotli sizes: nb=1406165 bytes from 11878332 raw bytes; en=733217 bytes from 4037734 raw bytes.
+
+en-synonyms.json.br is generated from wordnet-db 3.1.14 / Princeton WordNet, licensed under the included WordNet license.
+See LICENSE-en-synonyms.txt.
+
+nb-synonyms.json.br is generated from Norwegian Wordnet Bokmål 1.1.2 / Norsk ordvev from Nasjonalbiblioteket, CC BY 4.0, with a small VellumOS common-word supplement.
+See LICENSE-nb-synonyms.txt.
+
+Synonym counts: en=107517, nb=12409.
+Synonym Brotli sizes: en=1127994 bytes from 5620195 raw bytes; nb=91836 bytes from 416434 raw bytes.

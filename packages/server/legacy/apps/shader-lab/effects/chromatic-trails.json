@@ -1,0 +1,33 @@
+{
+    "schema": "vellum-effect-pack.v1",
+    "id": "chromatic-trails",
+    "name": "Chromatic Trails",
+    "passes": [
+        {
+            "id": "shift",
+            "input": "source",
+            "fragment": "chromatic-pass0.frag",
+            "uniforms": {
+                "uShift": 1.5
+            }
+        },
+        {
+            "id": "soften-horizontal",
+            "input": "previous",
+            "fragment": "chromatic-pass1.frag"
+        },
+        {
+            "id": "soften-vertical",
+            "input": "previous",
+            "fragment": "chromatic-pass2.frag"
+        },
+        {
+            "id": "trail-composite",
+            "input": "previous",
+            "fragment": "chromatic-pass3.frag",
+            "uniforms": {
+                "uMix": 0.62
+            }
+        }
+    ]
+}

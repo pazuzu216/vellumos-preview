@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vellum Shader Lab</title>
+  <style>
+    :root {
+      --bg: #090d14;
+      --panel: rgba(14, 20, 32, 0.92);
+      --panel-2: rgba(11, 15, 22, 0.94);
+      --line: #2a3448;
+      --text: #eef4ff;
+      --muted: #96a4c1;
+      --good: #7ee787;
+      --warn: #ffd580;
+      --bad: #ff8a80;
+      --accent: #8fd3ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 18px;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(47, 78, 142, 0.35), transparent 30%),
+        radial-gradient(circle at 80% 15%, rgba(190, 54, 201, 0.22), transparent 24%),
+        linear-gradient(180deg, #0a1018 0%, #05070c 100%);
+      font: 14px/1.45 Georgia, "Times New Roman", serif;
+    }
+    .shell {
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      gap: 12px;
+      min-height: calc(100vh - 36px);
+    }
+    .hero, .summary, .stage, .log {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.32);
+    }
+    .hero {
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: start;
+    }
+    .hero h1 {
+      margin: 0 0 6px 0;
+      font-size: 28px;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+    }
+    .toolbar, .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .controls {
+      grid-column: 1 / -1;
+      justify-content: flex-start;
+      padding-top: 4px;
+    }
+    .controls label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font: 12px/1.2 Consolas, monospace;
+    }
+    select, input[type="range"] {
+      accent-color: #9bd7ff;
+    }
+    select {
+      min-width: 170px;
+      border: 1px solid #43526b;
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: #0f1521;
+      color: var(--text);
+      font: 12px/1.2 Consolas, monospace;
+    }
+    button {
+      border: 1px solid #34527a;
+      border-radius: 8px;
+      padding: 10px 14px;
+      background: linear-gradient(180deg, #2c6b9f, #1a4c72);
+      color: #fff;
+      cursor: pointer;
+      font: 13px/1.2 Georgia, "Times New Roman", serif;
+    }
+    button.secondary {
+      background: linear-gradient(180deg, #263143, #141a25);
+      border-color: #43526b;
+    }
+    button:hover { filter: brightness(1.08); }
+    .summary {
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel-2);
+      padding: 10px 12px;
+    }
+    .card .label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-size: 11px;
+      margin-bottom: 6px;
+    }
+    .card .value {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .card .detail {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .stage {
+      padding: 12px;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 10px;
+      min-height: 330px;
+    }
+    .stage-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .status-line {
+      color: var(--muted);
+    }
+    .status-line strong {
+      color: var(--text);
+    }
+    .badge-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      border: 1px solid #36526f;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font: 12px/1 Consolas, monospace;
+      color: var(--accent);
+      background: rgba(27, 41, 60, 0.8);
+    }
+    .canvas-wrap {
+      position: relative;
+      min-height: 260px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(43, 72, 127, 0.28), transparent 28%),
+        radial-gradient(circle at 78% 68%, rgba(122, 35, 160, 0.22), transparent 30%),
+        var(--panel-2);
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .canvas-overlay {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .micro-badge {
+      border: 1px solid #36526f;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font: 11px/1 Consolas, monospace;
+      color: var(--text);
+      background: rgba(13, 18, 27, 0.75);
+    }
+    .log {
+      padding: 10px 12px;
+      min-height: 130px;
+      max-height: 190px;
+      overflow: auto;
+      background: rgba(12, 16, 22, 0.96);
+      font: 12px/1.45 Consolas, monospace;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <div>
+        <h1>Vellum Shader Lab</h1>
+        <p>Animated proof-of-concept app for the Vellum graphics effects layer. Switch built-in CRT presets, load packaged shader packs, and test compile errors without leaving the app.</p>
+      </div>
+      <div class="toolbar">
+        <button id="btnRefresh">Refresh</button>
+        <button id="btnCreate">Create Renderer</button>
+        <button id="btnApply" class="secondary">Apply Effect</button>
+        <button id="btnAnimate" class="secondary">Animate</button>
+        <button id="btnPause" class="secondary">Pause</button>
+        <button id="btnRandomize" class="secondary">Randomize</button>
+        <button id="btnDestroy" class="secondary">Destroy</button>
+      </div>
+      <div class="controls">
+        <label>
+          Backend
+          <select id="backendSelect">
+            <option value="auto">auto</option>
+            <option value="webgl2">webgl2 only</option>
+            <option value="canvas2d">canvas2d only</option>
+          </select>
+        </label>
+        <label>
+          Effect
+          <select id="effectSelect">
+            <option value="none">none</option>
+            <option value="scanlines">built-in: scanlines</option>
+            <option value="crt-light">built-in: crt-light</option>
+            <option value="crt-heavy">built-in: crt-heavy</option>
+            <option value="crt-rounded">built-in: crt-rounded</option>
+            <option value="shadow-mask">built-in: shadow-mask</option>
+            <option value="monitor-bezel">built-in: monitor-bezel</option>
+            <option value="arcade-bezel">built-in: arcade-bezel</option>
+            <option value="green-phosphor">built-in: green-phosphor</option>
+            <option value="amber-terminal">built-in: amber-terminal</option>
+            <option value="vhs-lite">built-in: vhs-lite</option>
+            <option value="pack:effects/aurora-bloom.json">pack: aurora-bloom</option>
+            <option value="pack:effects/chromatic-trails.json">pack: chromatic-trails</option>
+            <option value="pack:effects/vintage-monitor.json">pack: vintage-monitor</option>
+            <option value="pack:effects/beige-office-monitor.json">pack: beige-office-monitor</option>
+          </select>
+        </label>
+        <label>
+          Density
+          <input id="densityRange" type="range" min="90" max="360" value="180" step="10">
+          <span id="densityValue">180</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="summary" id="summary"></section>
+
+    <section class="stage">
+      <div class="stage-head">
+        <div class="status-line"><strong id="status">Status:</strong> idle</div>
+        <div class="badge-row">
+          <div class="badge" id="backendBadge">No renderer</div>
+          <div class="badge" id="effectBadge">No effect</div>
+        </div>
+      </div>
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="probeCanvas"></canvas>
+        <div class="canvas-overlay">
+          <div class="micro-badge" id="fpsBadge">FPS --</div>
+          <div class="micro-badge" id="modeBadge">Mode auto</div>
+          <div class="micro-badge" id="effectModeBadge">Effect none</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="log" id="log">No activity yet.</section>
+  </div>
+
+  <script src="/sheet/4/coc/225/js/modules/gpu-layer.js"></script>
+  <script src="/sheet/4/coc/225/js/modules/gpu-effects-layer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

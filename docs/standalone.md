@@ -13,6 +13,22 @@ phone. **Start > Local desktop > Restore example desktop** opens new copies of
 both examples. It does not reset the map.
 
 Open **Start > App Store** to launch built-in tools or install an app.
+
+- Use **VellumOS Calc** for ODS and CSV spreadsheets, **VellumOS Editor**
+  for code and documents, and **Scratchpad** for a quick note.
+- **Vellum Nebula** and **Vellum Shader Lab** render animated scenes.
+  Some effects require WebGL2. Choose **Animate** to start.
+- **Sheet Designer** creates custom layouts from a reference image.
+  Use **Export JSON** to keep a copy.
+- **Local Dice Roller** accepts expressions such as `2d6+3`. **Skokk RPG**
+  is a Norwegian T12 sheet with a journal and inventory. Both roll locally,
+  without server verification, shared history or player synchronization.
+
+Install Editor and Skokk while online. Their larger files download during
+installation. Wait for offline access to be ready before disconnecting.
+Export sheets and save documents separately. The desktop backup does not
+include app preferences, Scratchpad notes or private app storage.
+
 The audiobook player and DOS Machine use local files. Dragon 32 needs a
 16 KiB Dragon 32 BASIC ROM; Amiga needs a Kickstart ROM. Import your own
 authorized copies. No ROMs, games or disk images are included.

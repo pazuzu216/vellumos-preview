@@ -37,7 +37,7 @@
 <section id="features">
 <h2>Inside the desktop</h2>
 <div class="tools">
-<article><img src="icons/menu/paint.svg" alt=""><h3>Create and capture</h3><p>Sketch a map in Paint, keep session notes in Notepad or capture a window with the Screenshot Tool.</p></article>
+<article><img src="icons/menu/paint.svg" alt=""><h3>Create and edit</h3><p>Sketch in Paint, build a spreadsheet in Calc, write code in Editor or keep a quick note in Scratchpad.</p></article>
 <article><img src="icons/menu/file-manager.svg" alt=""><h3>Files and media</h3><p>Organize documents, read PDFs and resume audiobooks. Download a backup of your files and map before switching devices.</p></article>
 <article><img src="icons/menu/programs.svg" alt=""><h3>Apps and emulators</h3><p>Open the App Store to install IPTV, DOS Machine, Dragon 32 or Amiga. Bring your own ROMs for Dragon 32 and Amiga.</p></article>
 </div>

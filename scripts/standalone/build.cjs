@@ -47,6 +47,33 @@ const apps=[
 apps.push({name:audiobook.name,version:audiobook.version,icon:audio+'icon.png',
   manifestUrl:audio+'manifest.json',description:'Listen to local audiobooks and resume playback.'});
 require('./runtimes.cjs')({write,copy,apps,legacy});
+const extra=['vellum-calc','vellum-editor','graphics-nebula','shader-lab','isolated-scratchpad','sheet-designer','dice-roller','hyborisk-t12-sheet'];
+for(const id of extra){
+  const dir='apps/'+id+'/';
+  copy(legacy+dir,dir);
+  const m=JSON.parse(fs.readFileSync(out+dir+'manifest.json'));
+  delete m.deploymentProfiles;
+  if(id==='vellum-editor'){
+    write(dir+'index.html',fs.readFileSync(out+dir+'index.html','utf8')
+      .replace(/^.*data-menu-command="openRemoteWorkspace".*$/gm,'')
+      .replace(' or `remote:/`',''));
+    write(dir+'app.js',fs.readFileSync(out+dir+'app.js','utf8')
+      .replace("['main:/', 'remote:/']","['main:/']")
+      .replaceAll(' or remote:/','').replaceAll(' and remote:/',''));
+  }
+  if(id==='hyborisk-t12-sheet'){
+    m.permissions=[];
+    m.description+=' Local rolls only.';
+    edit(dir+'index.html','<script src="./js/host-bridge.js?v=0.2.56"></script>','<script src="../dice-roller/roll.js"></script>');
+    edit(dir+'index.html','</head>','<style>#t12-bridge-tray{display:none}.t12-menu:after{content:"Lokale slag uten TSim";padding:4px 10px;color:white;font-size:12px}</style></head>');
+  }
+  write(dir+'manifest.json',JSON.stringify(m));
+  apps.push({name:m.name,version:m.version,description:m.description,icon:dir+'icon.svg',manifestUrl:dir+'manifest.json'});
+  const file=dir+'index.html';
+  write(file,fs.readFileSync(out+file,'utf8')
+    .replaceAll('src="/sheet/4/coc/225/','src="../../')
+    .replaceAll('src="/shared/','src="../../shared/'));
+}
 write('apps/catalog.json',JSON.stringify({version:1,name:'Local',apps}));
 for(const f of ['LICENSE','THIRD_PARTY_NOTICES.md','docs/twilight.png'])copy(f,path.basename(f));
 for(const f of ['local.js','northwatch.js','local.css','backup.js'])copy(__dirname+'/'+f,f);
@@ -112,6 +139,10 @@ for(const file of ['pdf.min.mjs','pdf.worker.min.mjs'])copy(pdf+'build/'+file,'p
 copy(pdf+'LICENSE','pdf/LICENSE');
 const reader='js/features/vellum-pdf-reader.js';
 const wm='js/ui/window-manager.js';
+edit('js/modules/vellum-deployment-profile.js',"'/apps/hyborisk-t12-sheet/',",'');
+write(wm,fs.readFileSync(out+wm,'utf8').replaceAll("'/apps/vellum-editor/","'apps/vellum-editor/"));
+edit(wm,'if (canUseTransactionalStoreManifestInstaller(manifestUrl, manifest)) {',`await window.prepareLocalApp(manifestUrl);
+                        if (canUseTransactionalStoreManifestInstaller(manifestUrl, manifest)) {`);
 // A background cache install can outlast the startup watchdog.
 edit('js/modules/vellum-safe-startup.js',"if (record.probeStatus !== 'checking') return;",
   "if (record.probeStatus !== 'checking' || (record.id === 'cache' && record.probeDetails?.installing)) return;");
@@ -163,9 +194,16 @@ copy(__dirname+'/site.css','site.css');
 for(const f of ['northwatch-desktop.png','northwatch-vtt.png'])copy('docs/'+f,f);
 const {share_target,...manifest}=JSON.parse(fs.readFileSync(desktop+'manifest.json'));
 write('manifest.json',JSON.stringify({...manifest,id:'./',scope:'./',start_url:'./desktop/',description:'Local VellumOS desktop'}));
-const files=fs.readdirSync(out,{recursive:true}).filter(f=>fs.statSync(out+f).isFile()).sort();
+const files=fs.readdirSync(out,{recursive:true}).filter(f=>fs.statSync(out+f).isFile()).map(f=>f.replaceAll('\\','/')).sort();
 const hash=crypto.createHash('sha256');
 for(const f of files)hash.update(f.replaceAll('\\','/')).update(fs.readFileSync(out+f));
 const sw=fs.readFileSync(__dirname+'/worker.js','utf8');
-write('sw.js','const cacheId="vellum-pages-'+hash.update(sw).digest('hex').slice(0,16)+'",files='+JSON.stringify(files.map(f=>'./'+f.replaceAll('\\','/')))+';\n'+sw);
+const optional={};
+const core=files.filter(f=>{
+  const match=/^apps\/(vellum-editor|hyborisk-t12-sheet)\/(?!manifest\.json$|icon\.svg$)/.exec(f);
+  if(!match)return true;
+  (optional[match[1]]??=[]).push(f);
+  return false;
+});
+write('sw.js','const cacheId="vellum-pages-'+hash.update(sw).digest('hex').slice(0,16)+'",files='+JSON.stringify(core)+',optional='+JSON.stringify(optional)+';\n'+sw);
 console.log('Standalone files:',files.length);

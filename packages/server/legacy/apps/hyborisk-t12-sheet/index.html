@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <script src="../vellum-app-lifecycle.js?v=1.4.0"></script>
+  <script src="/shared/operation-layer.js?v=c55a135111a6"></script>
+  <script src="/sheet/4/coc/225/js/modules/vellum-monotonic-time.js?v=1.0.0"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skokk RPG</title>
+  <link rel="icon" href="./favicon.ico?v=0.2.50" sizes="any">
+  <link rel="icon" type="image/png" href="./favicon-96x96.png?v=0.2.50" sizes="96x96">
+  <link rel="stylesheet" href="./css/hyborisk-t12.css?v=0.2.64">
+</head>
+<body>
+  <div id="page-root" class="t12-page">
+    <nav class="t12-menu-row" aria-label="Hovedmeny">
+      <ul id="t12-menu" class="t12-menu"></ul>
+    </nav>
+
+    <div class="t12-profile-row" hidden>
+      <label class="t12-profile-shell">
+        <span>Rollperson</span>
+        <select id="profile-select"></select>
+      </label>
+      <label class="t12-profile-shell t12-profile-adventure-shell">
+        <span>Eventyr</span>
+        <select id="profile-adventure-filter"></select>
+      </label>
+      <button id="profile-remove-button" class="t12-profile-remove" type="button" data-action="delete-profile" aria-label="Fjern aktiv rollperson">Fjern</button>
+    </div>
+
+    <section id="Div_Terning_Block" class="t12-dice-block" aria-label="Terninger">
+      <input id="dice-input" type="text" spellcheck="false" autocomplete="off" placeholder="Søk ferdighet, egenskap eller initiativ. Ctrl+K: kommandopalett | Ctrl+F11: maks uten tittellinje" aria-label="Søk ferdighet, egenskap eller initiativ. Ctrl+K: kommandopalett. Ctrl+F11: maks uten tittellinje.">
+      <div id="dice-status" class="t12-dice-status" aria-live="polite"></div>
+    </section>
+
+    <main id="SubHTML" class="t12-panes">
+      <div id="div_formular" class="pane active"></div>
+      <div id="div_bakgrunn" class="pane"></div>
+      <div id="div_rediger" class="pane"></div>
+      <div id="div_evner" class="pane"></div>
+      <div id="div_utstyr" class="pane"></div>
+      <div id="div_konflikt" class="pane"></div>
+      <div id="div_regler" class="pane"></div>
+      <div id="div_klokker" class="pane"></div>
+      <div id="div_sl" class="pane"></div>
+      <div id="div_chat" class="pane"></div>
+      <div id="div_logg" class="pane"></div>
+    </main>
+
+    <section id="log" class="t12-bottom-log" aria-live="polite"></section>
+    <footer id="status" class="t12-status">Startar...</footer>
+  </div>
+
+  <input id="adventure-clock-image-input" type="file" accept="image/png,image/jpeg,image/webp,image/avif" hidden>
+
+  <script src="./js/host-bridge.js?v=0.2.56"></script>
+  <script src="./js/t12-engine.js?v=0.2.56"></script>
+  <script src="./js/t12-bridge-health.js?v=0.2.50"></script>
+  <script src="./js/skokk-background.js?v=0.2.67"></script>
+  <script src="./data/hyborisk-t12-rules.js?v=0.2.70"></script>
+  <script src="./js/t12-dice-overlay.js?v=0.2.63"></script>
+  <script src="./js/adventure-clocks.js?v=0.2.50"></script>
+  <script src="./js/t12-journal.js?v=0.2.50"></script>
+  <script src="./js/app.js?v=0.2.72"></script>
+</body>
+</html>

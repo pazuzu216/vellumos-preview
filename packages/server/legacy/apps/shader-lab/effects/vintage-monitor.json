@@ -1,0 +1,24 @@
+{
+    "schema": "vellum-effect-pack.v1",
+    "id": "vintage-monitor",
+    "name": "Vintage Monitor Overlay",
+    "textures": [
+        {
+            "name": "frame",
+            "url": "vintage-monitor-overlay.svg"
+        }
+    ],
+    "passes": [
+        {
+            "id": "vintage-monitor-composite",
+            "input": "source",
+            "fragment": "vintage-monitor.frag",
+            "uniforms": {
+                "uScreenMin": [0.22, 0.19],
+                "uScreenMax": [0.78, 0.71],
+                "uCurvature": 0.038,
+                "uGlassGlow": 0.10
+            }
+        }
+    ]
+}

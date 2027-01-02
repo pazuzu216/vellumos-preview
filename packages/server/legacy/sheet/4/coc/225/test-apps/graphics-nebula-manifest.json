@@ -1,0 +1,21 @@
+{
+  "name": "Vellum Nebula",
+  "version": "0.2.1",
+  "description": "Explore an animated particle scene with selectable rendering backends.",
+  "icon": "/apps/graphics-nebula/icon.svg",
+  "url": "/apps/graphics-nebula/index.html",
+  "permissions": [],
+  "windowPrefs": {
+    "width": 1100,
+    "height": 740
+  },
+  "minSize": {
+    "width": 360,
+    "height": 320
+  },
+  "author": "Gisle Kirkhaug",
+  "license": "GPL 3.0",
+  "categories": [
+    "tools"
+  ]
+}

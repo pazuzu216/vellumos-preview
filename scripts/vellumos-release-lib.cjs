@@ -177,6 +177,9 @@ function referenceIssues(root, files) {
 }
 
 function checkPublicText(file, text) {
+  // The TypeScript library documentation links to ISO 4217, not a home directory.
+  if (file.startsWith(LEGACY + 'apps/vellum-editor/vendor/monaco/'))
+    text = text.replace(/http:\/\/www\.currency-iso\.org\/en\/home\/tables\/table-a1\.html/g, '');
   const localPath = /\b[a-z]:[\\/]+(?:users|code|pwa|tsim|dev|projects|workspaces?)[\\/]+|\/(?:home|Users)\/[^/\s]+\//i;
   const internal = /\b(?:windows\s+(?:vm|virtual machine)|vm(?:ware)|private[- ](?:candidate|development|source|repository)|omitted\s+optional\s+components|(?:production|experiment|source)Commit|policy(?:Hash))\b/i;
   const editorial = /(?:optional\s+.{1,60}(?:sheets|wizards).{0,60}not included|private\s+.{1,30}(?:campaign|monster|mutation) packs|private backup\s+repository|on one\s+windows|^\.(?:claude|codex)\/$|loop\d+_debug|[\w-]+-night-results)/im;
@@ -219,7 +222,7 @@ function verifyCandidate(root) {
     const approved = manifest.components.filter(c => c.startsWith('app:')).map(c => '/apps/' + c.slice(4) + '/manifest.json').sort();
     for (const catalog of [LEGACY + 'apps/catalog.json', DESKTOP + 'test-apps/app-store-catalog.json']) {
       const entries = parseJson(fs.readFileSync(path.join(root, catalog))).apps;
-      if (approved.length !== 10 || JSON.stringify(approved) !== JSON.stringify(entries.map(a => a.manifestUrl).sort()))
+      if (approved.length !== 18 || JSON.stringify(approved) !== JSON.stringify(entries.map(a => a.manifestUrl).sort()))
         fail('INVALID_PREVIEW_CATALOG', catalog);
     }
   }

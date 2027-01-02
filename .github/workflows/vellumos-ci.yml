@@ -94,6 +94,7 @@ jobs:
           export NODE_PATH="$RUNNER_TEMP/browser/node_modules"
           for engine in chromium firefox webkit; do npm run test:standalone -- "$engine"; done
           node scripts/standalone/apps-test.cjs
+          node scripts/standalone/extra-test.cjs
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:

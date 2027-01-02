@@ -134,20 +134,22 @@ test('preview includes public contribution templates and a self-contained SDK de
   }
 });
 
-test('preview has ten canonical apps in each catalog, including only the current VTT inbox', t => {
+test('preview catalogs contain all approved apps and only the current VTT inbox', t => {
   const root = path.resolve(__dirname, '..');
   if (!fs.existsSync(path.join(root, 'vellumos-release.json'))) return t.skip('export only');
   const manifest = require('../vellumos-release.json');
   assert.ok(!Object.keys(manifest.files).some(f => f.includes('/bridge-tester')));
   const ids = 'audiobook-player-vellum broadcast connection-diagnostics entropy-admin game-commands keeper-handouts mobile-shake-entropy player-handouts player-rolls ttrpg-map'.split(' ');
+  const general = 'audiobook-player-vellum connection-diagnostics vellum-calc vellum-editor graphics-nebula shader-lab isolated-scratchpad sheet-designer dice-roller'.split(' ');
+  ids.push(...general.slice(2), 'hyborisk-t12-sheet');
   for (const file of ['packages/server/legacy/apps/catalog.json', r.DESKTOP + 'test-apps/app-store-catalog.json']) {
     const { apps } = JSON.parse(fs.readFileSync(path.join(root, file)));
     assert.deepEqual(apps.map(a => a.manifestUrl).sort(), ids.map(id => '/apps/' + id + '/manifest.json').sort());
-    assert.equal(new Set(apps.map(a => a.name)).size, 10);
+    assert.equal(new Set(apps.map(a => a.name)).size, ids.length);
     for (const app of apps) {
       const info = JSON.parse(fs.readFileSync(path.join(root, 'packages/server/legacy', app.manifestUrl), 'utf8').replace(/^\uFEFF/, ''));
       assert.equal(app.version, info.version);
-      if (!/audiobook-player-vellum|connection-diagnostics/.test(app.manifestUrl)) assert.deepEqual(app.deploymentProfiles, ['vtt']);
+      if (!general.includes(app.manifestUrl.split('/')[2])) assert.deepEqual(app.deploymentProfiles, ['vtt']);
     }
   }
 });

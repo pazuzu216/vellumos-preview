@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Scratchpad</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-theme="dark">
+    <main class="app-shell">
+        <header class="hero">
+            <div>
+                <h1>Scratchpad</h1>
+            </div>
+            <div class="hero-actions">
+                <button id="copyBtn" type="button">Copy</button>
+                <button id="clearBtn" type="button" class="ghost">Clear</button>
+            </div>
+        </header>
+        <section class="editor-panel">
+            <label for="noteInput">Note</label>
+            <textarea id="noteInput" spellcheck="false" placeholder="Write here..."></textarea>
+        </section>
+        <section class="status-row">
+            <div id="statusText">Ready</div>
+            <div id="metaText">0 characters</div>
+        </section>
+    </main>
+    <script src="./app.js"></script>
+</body>
+</html>

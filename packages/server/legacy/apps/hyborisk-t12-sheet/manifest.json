@@ -1,0 +1,32 @@
+{
+  "name": "Skokk RPG",
+  "version": "0.2.72",
+  "description": "Norwegian T12 character sheets, equipment, initiative and journal.",
+  "icon": "./icon.svg",
+  "url": "./index.html",
+  "permissions": [
+    "storage",
+    "dice",
+    "network",
+    "upload",
+    "filesystem",
+    "vfs",
+    "overlay"
+  ],
+  "windowPrefs": {
+    "width": 1260,
+    "height": 840
+  },
+  "minSize": {
+    "width": 360,
+    "height": 320
+  },
+  "author": "Gisle Kirkhaug",
+  "license": "GPL 3.0",
+  "categories": [
+    "tools"
+  ],
+  "deploymentProfiles": [
+    "vtt"
+  ]
+}

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="bodyMain" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#ddd2c0"/>
+      <stop offset="0.22" stop-color="#ccbda8"/>
+      <stop offset="0.65" stop-color="#b09f8a"/>
+      <stop offset="1" stop-color="#8c7d6c"/>
+    </linearGradient>
+    <linearGradient id="bodyEdge" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#8e7e6e"/>
+      <stop offset="1" stop-color="#5f5348"/>
+    </linearGradient>
+    <linearGradient id="bezel" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#958676"/>
+      <stop offset="1" stop-color="#6a5e52"/>
+    </linearGradient>
+    <linearGradient id="lip" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#f1e7d7" stop-opacity="0.70"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.00"/>
+    </linearGradient>
+    <linearGradient id="foot" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#9d8c79"/>
+      <stop offset="1" stop-color="#65584c"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="170%">
+      <feDropShadow dx="0" dy="24" stdDeviation="18" flood-color="#000" flood-opacity="0.24"/>
+    </filter>
+    <filter id="grain" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 0.02"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <path fill="url(#bodyMain)" d="M110 70 H1090 Q1138 70 1148 116 V704 Q1140 748 1092 756 H108 Q60 748 52 704 V116 Q62 70 110 70 Z"/>
+    <path fill="url(#bodyEdge)" opacity="0.90" d="M118 82 H1082 Q1120 82 1128 118 V694 Q1120 728 1080 736 H120 Q80 728 72 694 V118 Q80 82 118 82 Z"/>
+    <path fill="url(#bodyMain)" fill-rule="evenodd" d="M132 92 H1068 Q1102 92 1108 126 V684 Q1102 716 1068 724 H132 Q98 716 92 684 V126 Q98 92 132 92 Z M236 132 H964 Q995 132 1002 164 V638 Q995 670 964 670 H236 Q205 670 198 638 V164 Q205 132 236 132 Z"/>
+    <path fill="url(#bezel)" fill-rule="evenodd" d="M196 112 H1004 Q1044 112 1054 152 V650 Q1044 690 1004 700 H196 Q156 690 146 650 V152 Q156 112 196 112 Z M258 150 H942 Q968 150 974 176 V624 Q968 650 942 650 H258 Q232 650 226 624 V176 Q232 150 258 150 Z"/>
+    <path fill="url(#lip)" d="M262 150 H938 Q964 150 970 176 V214 Q900 184 812 184 H390 Q300 184 230 214 V176 Q236 150 262 150 Z"/>
+    <path fill="#ffffff" opacity="0.20" d="M168 120 H1032 Q1062 120 1070 148 V196 Q1008 162 920 162 H280 Q192 162 130 196 V148 Q138 120 168 120 Z"/>
+    <rect x="196" y="606" width="808" height="84" rx="20" fill="#a08f7a" opacity="0.56"/>
+    <g opacity="0.55">
+      <rect x="270" y="622" width="202" height="22" rx="10" fill="#c4b39f"/>
+      <rect x="730" y="622" width="150" height="22" rx="10" fill="#7e6f60"/>
+      <circle cx="912" cy="633" r="7" fill="#6e6256"/>
+      <circle cx="938" cy="633" r="7" fill="#6e6256"/>
+      <circle cx="964" cy="633" r="7" fill="#6e6256"/>
+    </g>
+    <g transform="translate(446 690)">
+      <path fill="url(#foot)" d="M100 0 H208 L246 94 H62 Z"/>
+      <rect x="0" y="94" width="308" height="28" rx="12" fill="#77695c"/>
+      <rect x="-34" y="122" width="376" height="20" rx="10" fill="#5c5147"/>
+    </g>
+    <g filter="url(#grain)">
+      <rect x="94" y="92" width="1014" height="644" fill="#000" opacity="1"/>
+    </g>
+  </g>
+</svg>

@@ -4,6 +4,15 @@ This inventory supplements the license files shipped with VellumOS and its depen
 
 ## Included Vendored Components
 
+Under `packages/server/legacy/apps/`, VellumOS Calc includes HyperFormula
+(GPL v3 option, `vellum-calc/vendor/hyperformula/LICENSE.txt`). Calc and
+Editor include fflate (MIT; each has a `vendor/fflate/LICENSE`).
+VellumOS Editor includes Monaco Editor and its dependency notices in
+`vellum-editor/vendor/monaco/LICENSE` and `ThirdPartyNotices.txt`.
+The English and Norwegian spelling and synonym datasets, their versions,
+sources, modifications and license files are listed in
+[`NOTICE.txt`](packages/server/legacy/apps/vellum-editor/assets/dictionaries/NOTICE.txt).
+
 This inventory covers files distributed in the preview, including bundled
 code. Packages installed separately by npm retain the license files in
 their own archives. A dependency listed in the lockfile is not necessarily

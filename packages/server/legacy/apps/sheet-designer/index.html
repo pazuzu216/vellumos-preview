@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script src="../vellum-app-lifecycle.js?v=1.4.0"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sheet Designer</title>
+    <link rel="stylesheet" href="sheet-designer.css">
+    <style>
+        html, body {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            background: #1e1e1e;
+        }
+
+        /* Override panel positioning — fill the window instead of floating */
+        #sheetDesignerPanel {
+            position: static !important;
+            display: flex !important;
+            flex-direction: column;
+            width: 100% !important;
+            height: 100vh !important;
+            top: auto !important; left: auto !important;
+            border: none !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Sheet Designer panel — panel-header omitted; app window chrome handles that -->
+<div class="sheet-designer-panel" id="sheetDesignerPanel">
+    <div class="sheet-designer-content">
+        <div class="designer-toolbar">
+            <div style="display: flex; align-items: center; gap: 5px; margin-right: 10px;">
+                <label style="color: #bbb; font-size: 12px;">System:</label>
+                <input type="text" id="designerSystemId" value="custom-system"
+                    style="background: #252526; border: 1px solid #444; color: #fff; padding: 4px; width: 120px; border-radius: 4px;">
+            </div>
+            <input type="file" id="designerImportInput" accept=".json" style="display:none;">
+            <button id="designerImportBtn" class="house-rules-btn" style="margin-right: 5px;">Import JSON</button>
+            <button id="designerExportBtn" class="house-rules-btn">Export JSON</button>
+            <div style="display: flex; align-items: center; gap: 10px; border-left: 1px solid #444; padding-left: 10px; margin-left: 10px;">
+                <label class="house-rules-btn" style="cursor: pointer;">
+                    Load Reference
+                    <input type="file" id="designerBgUpload" accept="image/*" style="display:none;">
+                </label>
+                <label title="Toggle Reference Image Visibility">
+                    <input type="checkbox" id="designerRefToggle" checked> Show Ref
+                </label>
+                <div style="display: flex; align-items: center; gap: 5px;">
+                    <input type="range" id="designerRefOpacity" min="0" max="100" value="50" style="width: 80px;">
+                    <span style="font-size: 11px; color: #aaa;">Op.</span>
+                </div>
+                <label title="Preview mode - hide design borders (P)">
+                    <input type="checkbox" id="designerPreviewMode"> Preview
+                </label>
+                <button id="designerUndoBtn" class="house-rules-btn" title="Undo (Ctrl+Z)">↶ Undo</button>
+                <button id="designerDeleteBtn" class="house-rules-btn" title="Delete selected element(s) (Del)">✕ Del</button>
+                <button id="designerCopyBtn" class="house-rules-btn" title="Copy selected element(s) (Ctrl+C)">⧉ Copy</button>
+            </div>
+            <div style="display: flex; align-items: center; gap: 5px; border-left: 1px solid #444; padding-left: 10px; margin-left: 10px;">
+                <button id="designerZoomOut" class="house-rules-btn" title="Zoom Out (-)">−</button>
+                <select id="designerZoomLevel"
+                    style="background: #C0C0C0; border: 2px inset #808080; color: #000; padding: 1px; width: 60px; font-size: 11px;">
+                    <option value="0.25">25%</option>
+                    <option value="0.5">50%</option>
+                    <option value="0.75">75%</option>
+                    <option value="1" selected>100%</option>
+                    <option value="1.25">125%</option>
+                    <option value="1.5">150%</option>
+                    <option value="2">200%</option>
+                    <option value="3">300%</option>
+                    <option value="4">400%</option>
+                </select>
+                <button id="designerZoomIn" class="house-rules-btn" title="Zoom In (+)">+</button>
+                <button id="designerZoomReset" class="house-rules-btn" title="Reset Zoom (0)">1:1</button>
+            </div>
+            <div style="display: flex; align-items: center; gap: 5px; border-left: 1px solid #444; padding-left: 10px; margin-left: 10px; flex: 1; min-width: 0;">
+                <label style="color: #bbb; font-size: 11px; white-space: nowrap;">Element:</label>
+                <select id="elementSelector"
+                    style="background: #252526; border: 1px solid #444; color: #fff; padding: 3px; flex: 1; min-width: 100px; font-size: 11px; border-radius: 4px;"
+                    title="Select Element">
+                    <option value="">--</option>
+                </select>
+            </div>
+        </div>
+        <div style="display: flex; flex: 1; overflow: hidden;">
+            <!-- Toolbox -->
+            <div class="designer-toolbox">
+                <div class="toolbox-add-btn toolbox-btn" data-type="text" title="Input Field">T</div>
+                <div class="toolbox-add-btn toolbox-btn" data-type="checkbox" title="Checkbox">☑</div>
+                <div class="toolbox-add-btn toolbox-btn" data-type="textarea" title="Text Area">☰</div>
+                <div class="toolbox-add-btn toolbox-btn" data-type="label" title="Label">L</div>
+                <div class="toolbox-add-btn toolbox-btn" data-type="button" title="Button (▼)">▼</div>
+                <div class="toolbox-add-btn toolbox-btn" data-type="group" title="Group Container">▢</div>
+                <div class="toolbox-add-btn toolbox-btn" data-type="frame" title="Frame/Border">□</div>
+                <div class="toolbox-add-btn toolbox-btn" data-type="hline" title="Horizontal Line">─</div>
+                <div class="toolbox-add-btn toolbox-btn" data-type="image" title="Image">🖼</div>
+                <div class="toolbox-add-btn toolbox-btn" data-type="portrait" title="Portrait">👤</div>
+                <div class="toolbox-add-btn toolbox-btn" data-type="grid" title="Grid (checkbox grid)">▦</div>
+            </div>
+
+            <!-- Datalist for ID Suggestions -->
+            <datalist id="idSuggestions"></datalist>
+
+            <!-- Workspace -->
+            <div class="designer-workspace">
+                <div class="designer-canvas-container">
+                    <img class="designer-canvas-image" src="" alt="Background">
+                    <div class="designer-overlay"></div>
+                </div>
+            </div>
+
+            <!-- Properties -->
+            <div class="designer-properties">
+                <div class="prop-group">
+                    <label>ID</label>
+                    <input type="text" id="prop-id" class="prop-input" list="idSuggestions">
+                </div>
+                <div class="prop-group">
+                    <label>Type</label>
+                    <select id="prop-type" class="prop-input">
+                        <option value="text">Text Input</option>
+                        <option value="label">Label</option>
+                        <option value="textarea">Textarea</option>
+                        <option value="checkbox">Checkbox</option>
+                        <option value="button">Button</option>
+                        <option value="group">Group</option>
+                        <option value="frame">Frame</option>
+                        <option value="hline">Line</option>
+                        <option value="image">Image</option>
+                        <option value="portrait">Portrait</option>
+                        <option value="grid">Grid</option>
+                    </select>
+                </div>
+                <div class="prop-group" id="prop-group-title" style="display:none;">
+                    <label>Title</label>
+                    <input type="text" id="prop-title" class="prop-input" placeholder="Header text"
+                        title="Black header bar with white text above element">
+                </div>
+                <div class="prop-group" id="prop-group-titlefont" style="display:none;">
+                    <label>T.Font</label>
+                    <select id="prop-titlefont" class="prop-input">
+                        <option value="inherit">Default</option>
+                        <optgroup label="Sans-Serif">
+                            <option value="Arial, sans-serif">Arial</option>
+                            <option value="'Arial Black', sans-serif">Arial Black</option>
+                            <option value="'Arial Narrow', sans-serif">Arial Narrow</option>
+                            <option value="Calibri, sans-serif">Calibri</option>
+                            <option value="'Century Gothic', sans-serif">Century Gothic</option>
+                            <option value="'Franklin Gothic Medium', sans-serif">Franklin Gothic</option>
+                            <option value="'Gill Sans', sans-serif">Gill Sans</option>
+                            <option value="Helvetica, sans-serif">Helvetica</option>
+                            <option value="Impact, sans-serif">Impact</option>
+                            <option value="'Lucida Sans', sans-serif">Lucida Sans</option>
+                            <option value="'Segoe UI', sans-serif">Segoe UI</option>
+                            <option value="Tahoma, sans-serif">Tahoma</option>
+                            <option value="'Trebuchet MS', sans-serif">Trebuchet MS</option>
+                            <option value="Verdana, sans-serif">Verdana</option>
+                        </optgroup>
+                        <optgroup label="Serif">
+                            <option value="'Times New Roman', serif">Times New Roman</option>
+                            <option value="Georgia, serif">Georgia</option>
+                            <option value="Garamond, serif">Garamond</option>
+                            <option value="'Book Antiqua', serif">Book Antiqua</option>
+                            <option value="'Bookman Old Style', serif">Bookman</option>
+                            <option value="Cambria, serif">Cambria</option>
+                            <option value="'Century Schoolbook', serif">Century Schoolbook</option>
+                            <option value="Palatino, serif">Palatino</option>
+                            <option value="'Goudy Old Style', serif">Goudy Old Style</option>
+                        </optgroup>
+                        <optgroup label="Monospace">
+                            <option value="'Courier New', monospace">Courier New</option>
+                            <option value="Consolas, monospace">Consolas</option>
+                            <option value="'Lucida Console', monospace">Lucida Console</option>
+                            <option value="Monaco, monospace">Monaco</option>
+                            <option value="'Andale Mono', monospace">Andale Mono</option>
+                        </optgroup>
+                        <optgroup label="Display/Decorative">
+                            <option value="'Comic Sans MS', cursive">Comic Sans MS</option>
+                            <option value="'Brush Script MT', cursive">Brush Script</option>
+                            <option value="Copperplate, fantasy">Copperplate</option>
+                            <option value="Papyrus, fantasy">Papyrus</option>
+                            <option value="'Lucida Handwriting', cursive">Lucida Handwriting</option>
+                        </optgroup>
+                        <optgroup label="Google Fonts (Loaded)">
+                            <option value="'Special Elite', cursive">Special Elite (Typewriter)</option>
+                            <option value="VT323, monospace">VT323 (Dot Matrix)</option>
+                            <option value="'Open Sans', sans-serif">Open Sans</option>
+                            <option value="Roboto, sans-serif">Roboto</option>
+                            <option value="Lato, sans-serif">Lato</option>
+                            <option value="'Source Sans 3', sans-serif">Source Sans</option>
+                            <option value="'Atkinson Hyperlegible', sans-serif">Atkinson Hyperlegible</option>
+                            <option value="OpenDyslexic, sans-serif">OpenDyslexic</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div class="prop-group" id="prop-group-titlesize" style="display:none;">
+                    <label>T.Size</label>
+                    <input type="number" id="prop-titlesize" class="prop-input" min="6" max="24" value="11">
+                </div>
+                <div class="prop-group" id="prop-group-titleheight" style="display:none;">
+                    <label>T.Height</label>
+                    <input type="number" id="prop-titleheight" class="prop-input" min="10" max="50" value="18">
+                </div>
+                <div class="prop-group" id="prop-group-text" style="display:none;">
+                    <label>Text</label>
+                    <input type="text" id="prop-text" class="prop-input">
+                </div>
+                <div class="prop-group" id="prop-group-multitext" style="display:none; flex-direction: column;">
+                    <label style="width: 100%; border-right: none;">Text</label>
+                    <textarea id="prop-multitext" class="prop-input" rows="4"
+                        style="width: 100%; resize: vertical;"></textarea>
+                </div>
+                <div class="prop-group" id="prop-group-font">
+                    <label>Font</label>
+                    <select id="prop-font" class="prop-input">
+                        <option value="inherit">Default</option>
+                        <option value="Arial, sans-serif">Arial</option>
+                        <option value="'Times New Roman', serif">Times New Roman</option>
+                        <option value="'Courier New', monospace">Courier New</option>
+                        <option value="Georgia, serif">Georgia</option>
+                        <option value="Verdana, sans-serif">Verdana</option>
+                        <option value="'Special Elite', cursive">Special Elite</option>
+                    </select>
+                </div>
+                <div class="prop-group" id="prop-group-weight">
+                    <label>Weight</label>
+                    <select id="prop-weight" class="prop-input">
+                        <option value="normal">Normal</option>
+                        <option value="bold">Bold</option>
+                        <option value="italic">Italic</option>
+                    </select>
+                </div>
+                <div class="prop-group" id="prop-group-align" style="display:none;">
+                    <label>H.Align</label>
+                    <select id="prop-align" class="prop-input">
+                        <option value="left">Left</option>
+                        <option value="center">Center</option>
+                        <option value="right">Right</option>
+                    </select>
+                </div>
+                <div class="prop-group" id="prop-group-valign" style="display:none;">
+                    <label>V.Align</label>
+                    <select id="prop-valign" class="prop-input">
+                        <option value="top">Top</option>
+                        <option value="middle">Middle</option>
+                        <option value="bottom">Bottom</option>
+                    </select>
+                </div>
+                <div class="prop-group" id="prop-group-textdir" style="display:none;">
+                    <label>Direction</label>
+                    <select id="prop-textdir" class="prop-input">
+                        <option value="horizontal">Horizontal</option>
+                        <option value="rotate-cw">Vertical ↓</option>
+                        <option value="rotate-ccw">Vertical ↑</option>
+                    </select>
+                </div>
+                <div class="prop-group" id="prop-group-lineorient" style="display:none;">
+                    <label>Orient</label>
+                    <select id="prop-lineorient" class="prop-input">
+                        <option value="horizontal">Horizontal</option>
+                        <option value="vertical">Vertical</option>
+                    </select>
+                </div>
+                <div class="prop-group" id="prop-group-padlr" style="display:none;">
+                    <label>Pad L/R</label>
+                    <input type="number" id="prop-padlr" class="prop-input" min="0" max="50" step="1" value="0">
+                </div>
+                <div class="prop-group">
+                    <label>X</label>
+                    <input type="number" id="prop-x" class="prop-input">
+                </div>
+                <div class="prop-group">
+                    <label>Y</label>
+                    <input type="number" id="prop-y" class="prop-input">
+                </div>
+                <div class="prop-group">
+                    <label>Width</label>
+                    <input type="number" id="prop-w" class="prop-input">
+                </div>
+                <div class="prop-group">
+                    <label>Height</label>
+                    <input type="number" id="prop-h" class="prop-input">
+                </div>
+                <div class="prop-group">
+                    <label>Size</label>
+                    <input type="number" id="prop-fontsize" class="prop-input" step="0.1">
+                </div>
+                <div class="prop-group" id="prop-group-datalist" style="display:none;">
+                    <label>Datalist</label>
+                    <input type="text" id="prop-datalist" class="prop-input" list="datalistNames" placeholder=""
+                        title="Reference to a datalist ID for autocomplete suggestions.">
+                    <datalist id="datalistNames">
+                        <option value="weaponList">All weapons</option>
+                        <option value="weaponListHTH">Hand-to-hand weapons</option>
+                        <option value="weaponListFirearms">Firearms only</option>
+                        <option value="sexList">Sex/Gender</option>
+                        <option value="occupationList">Occupations</option>
+                        <option value="customSkillList">Custom skills</option>
+                        <option value="nameDropdownList">Character names</option>
+                    </datalist>
+                </div>
+                <div class="prop-group" id="prop-group-checksymbol" style="display:none;">
+                    <label>Symbol</label>
+                    <select id="prop-checksymbol" class="prop-input">
+                        <option value="check">✓ Check</option>
+                        <option value="cross">✕ Cross</option>
+                    </select>
+                </div>
+                <div class="prop-group" id="prop-group-checkshape" style="display:none;">
+                    <label>Shape</label>
+                    <select id="prop-checkshape" class="prop-input">
+                        <option value="square">▢ Square</option>
+                        <option value="round">○ Round</option>
+                    </select>
+                </div>
+                <div class="prop-group" id="prop-group-checkborder" style="display:none;">
+                    <label>Border</label>
+                    <input type="number" id="prop-checkborder" class="prop-input" min="0" max="5" step="0.5" value="1">
+                </div>
+                <div class="prop-group" id="prop-group-checktransparent" style="display:none;">
+                    <label>Transparent</label>
+                    <select id="prop-checktransparent" class="prop-input">
+                        <option value="false">White</option>
+                        <option value="true">Transparent</option>
+                    </select>
+                </div>
+                <div class="prop-group" id="prop-group-invertcolors" style="display:none;">
+                    <label>Invert Colors</label>
+                    <select id="prop-invertcolors" class="prop-input">
+                        <option value="false">Black</option>
+                        <option value="true">White</option>
+                    </select>
+                </div>
+                <div class="prop-group" id="prop-group-portraitshadow" style="display:none;">
+                    <label>Shadow</label>
+                    <select id="prop-portraitshadow" class="prop-input">
+                        <option value="none">None</option>
+                        <option value="light">Light</option>
+                        <option value="medium">Medium</option>
+                        <option value="heavy">Heavy</option>
+                    </select>
+                </div>
+                <div class="prop-group" id="prop-group-portraitborder" style="display:none;">
+                    <label>Border</label>
+                    <input type="number" id="prop-portraitborder" class="prop-input" min="0" max="10" step="0.5" value="1">
+                </div>
+                <div class="prop-group" id="prop-group-borderwidth" style="display:none;">
+                    <label>Border</label>
+                    <input type="number" id="prop-borderwidth" class="prop-input" min="1" max="10" value="1">
+                </div>
+                <div class="prop-group" id="prop-group-bordercolor" style="display:none;">
+                    <label>Color</label>
+                    <input type="color" id="prop-bordercolor" class="prop-input" value="#000000">
+                </div>
+                <div class="prop-group" id="prop-group-imagesrc" style="display:none; flex-direction: column;">
+                    <label style="width: 100%; border-right: none;">Image</label>
+                    <div style="display: flex; gap: 4px; width: 100%;">
+                        <input type="file" id="prop-imagesrc" accept="image/*" style="display: none;">
+                        <button type="button" id="prop-imagesrc-btn" class="prop-input"
+                            style="flex: 1; cursor: pointer; text-align: center;">Upload...</button>
+                    </div>
+                </div>
+                <div class="prop-group" id="prop-group-layer" style="display:none;">
+                    <label>Layer</label>
+                    <div style="display:flex; gap:2px; flex:1; align-items:center; flex-wrap:wrap;">
+                        <button type="button" id="layer-to-back" class="prop-input"
+                            style="flex:0 0 24px; cursor:pointer; padding:2px;" title="Send to lowest layer">⇤</button>
+                        <button type="button" id="layer-back" class="prop-input"
+                            style="flex:0 0 24px; cursor:pointer; padding:2px;" title="One layer down">←</button>
+                        <span id="layer-value" style="flex:1; text-align:center; font-size:11px; padding:2px; background:#FFFFFF; border:1px inset #808080; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Layer 1 of 1</span>
+                        <button type="button" id="layer-forward" class="prop-input"
+                            style="flex:0 0 24px; cursor:pointer; padding:2px;" title="One layer up">→</button>
+                        <button type="button" id="layer-to-front" class="prop-input"
+                            style="flex:0 0 24px; cursor:pointer; padding:2px;" title="Send to highest layer">⇥</button>
+                    </div>
+                    <div style="width:100%; font-size:10px; color:#666; padding:2px 4px; border-top:1px solid #808080;">
+                        Z-Index: <input type="number" id="prop-zindex" class="prop-input" style="width:60px; text-align:center;" value="0">
+                    </div>
+                </div>
+                <div class="prop-group" id="prop-group-lines" style="display:none;">
+                    <label>Lines</label>
+                    <input type="number" id="prop-lines" class="prop-input" min="1" max="50" value="5">
+                </div>
+                <div class="prop-group" id="prop-group-lineheight" style="display:none;">
+                    <label>Line H.</label>
+                    <input type="number" id="prop-lineheight" class="prop-input" min="0.5" max="3" step="0.1" value="1.5">
+                </div>
+                <div class="prop-group" id="prop-group-textindent" style="display:none;">
+                    <label>Indent</label>
+                    <input type="number" id="prop-textindent" class="prop-input" min="0" value="0">
+                </div>
+                <div class="prop-group" id="prop-group-gridrows" style="display:none;">
+                    <label>Rows</label>
+                    <input type="number" id="prop-gridrows" class="prop-input" min="1" max="20" value="5">
+                </div>
+                <div class="prop-group" id="prop-group-gridcols" style="display:none;">
+                    <label>Cols</label>
+                    <input type="number" id="prop-gridcols" class="prop-input" min="1" max="20" value="5">
+                </div>
+                <div class="prop-group" id="prop-group-cellwidth" style="display:none;">
+                    <label>Cell W</label>
+                    <input type="number" id="prop-cellwidth" class="prop-input" min="4" max="100" step="0.5" value="16">
+                </div>
+                <div class="prop-group" id="prop-group-cellheight" style="display:none;">
+                    <label>Cell H</label>
+                    <input type="number" id="prop-cellheight" class="prop-input" min="4" max="100" step="0.5" value="16">
+                </div>
+                <div class="prop-group" id="prop-group-cellgap" style="display:none;">
+                    <label>Gap</label>
+                    <input type="number" id="prop-cellgap" class="prop-input" min="0" max="20" step="0.5" value="1">
+                </div>
+                <div class="prop-group" id="prop-group-gridskip" style="display:none;">
+                    <label>Skip</label>
+                    <input type="number" id="prop-gridskip" class="prop-input" min="0" max="20" value="0">
+                </div>
+                <div class="prop-group" id="prop-group-cellborder" style="display:none;">
+                    <label>Cell Brd</label>
+                    <input type="number" id="prop-cellborder" class="prop-input" min="0" max="5" step="0.5" value="1">
+                </div>
+                <div class="prop-group" id="prop-group-gridnumbers" style="display:none;">
+                    <label>Numbers</label>
+                    <select id="prop-gridnumbers" class="prop-input">
+                        <option value="off">Off</option>
+                        <option value="on">On</option>
+                    </select>
+                </div>
+                <div class="prop-group" id="prop-group-gridnumstart" style="display:none;">
+                    <label>Start #</label>
+                    <input type="number" id="prop-gridnumstart" class="prop-input" min="-999" max="999" value="0">
+                </div>
+                <div class="prop-group" id="prop-group-gridnumsize" style="display:none;">
+                    <label>Num Size</label>
+                    <input type="number" id="prop-gridnumsize" class="prop-input" min="4" max="24" step="0.5" value="8">
+                </div>
+                <div class="prop-group" id="prop-group-gridnumfont" style="display:none;">
+                    <label>Num Font</label>
+                    <select id="prop-gridnumfont" class="prop-input">
+                        <option value="inherit">Default</option>
+                        <option value="Arial, sans-serif">Arial</option>
+                        <option value="'Times New Roman', serif">Times New Roman</option>
+                        <option value="'Courier New', monospace">Courier New</option>
+                        <option value="Verdana, sans-serif">Verdana</option>
+                        <option value="'Special Elite', cursive">Special Elite</option>
+                    </select>
+                </div>
+                <div class="prop-group" id="prop-group-parentgroup">
+                    <label>Group</label>
+                    <input type="text" id="prop-parentgroup" class="prop-input" list="groupNames" placeholder=""
+                        title="Parent group ID. Leave empty for top-level.">
+                    <datalist id="groupNames"></datalist>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="../audiobook-player-vellum/coc-app-sdk.js"></script>
+<script>
+    // Required stubs for sheet-designer.js
+    // appStorage: used as bare identifier — must be on window
+    window.appStorage = {
+        getItem:    function(k)    { return localStorage.getItem(k); },
+        setItem:    function(k, v) { localStorage.setItem(k, v); },
+        removeItem: function(k)    { localStorage.removeItem(k); }
+    };
+
+    // saveFileLocally: called without typeof guard — must exist
+    window.saveFileLocally = async function(filename, blob) {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+    };
+
+    // SDK: theme sync
+    var sdk = new CocAppSDK();
+    sdk.setTitle('Sheet Designer');
+
+    function applyTheme(theme) {
+        document.body.classList.toggle('dark-mode', theme === 'dark');
+    }
+    sdk.getTheme().then(applyTheme);
+    sdk.on('theme', applyTheme);
+</script>
+<script src="sheet-designer.js"></script>
+<script>
+    // In app mode: panel is always visible, toggle/close are no-ops
+    if (window.SheetDesigner) {
+        SheetDesigner.toggle = function() {};
+    }
+</script>
+</body>
+</html>
+

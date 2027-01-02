@@ -1,0 +1,21 @@
+{
+  "name": "Vellum Shader Lab",
+  "version": "0.1.13",
+  "description": "Try CRT effects, scanlines and multi-pass shader packs.",
+  "icon": "./icon.svg",
+  "url": "./index.html",
+  "permissions": [],
+  "windowPrefs": {
+    "width": 1100,
+    "height": 740
+  },
+  "minSize": {
+    "width": 360,
+    "height": 320
+  },
+  "author": "Gisle Kirkhaug",
+  "license": "GPL 3.0",
+  "categories": [
+    "tools"
+  ]
+}

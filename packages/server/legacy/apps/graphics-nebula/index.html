@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vellum Nebula</title>
+  <style>
+    :root {
+      --bg: #10141c;
+      --panel: #171c27;
+      --panel-2: #0f131a;
+      --line: #2a3446;
+      --text: #eef4ff;
+      --muted: #9aa7bd;
+      --accent: #7cc8ff;
+      --good: #7ee787;
+      --bad: #ff8a80;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: radial-gradient(circle at top, #1f2f47 0%, #111723 45%, #0b0f15 100%);
+      color: var(--text);
+      font: 14px/1.45 Georgia, "Times New Roman", serif;
+    }
+    .shell {
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      gap: 12px;
+      min-height: calc(100vh - 32px);
+    }
+    .hero, .summary, .stage, .log {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(16, 20, 28, 0.92);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    }
+    .hero {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+    }
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .controls {
+      width: 100%;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .controls label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font: 12px/1.2 Consolas, monospace;
+    }
+    .controls select,
+    .controls input[type="range"] {
+      accent-color: #7cc8ff;
+    }
+    .controls select {
+      border: 1px solid #43526b;
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: #111723;
+      color: var(--text);
+      font: 12px/1.2 Consolas, monospace;
+    }
+    button {
+      border: 1px solid #34527a;
+      border-radius: 8px;
+      padding: 10px 14px;
+      background: linear-gradient(180deg, #2c6b9f, #1a4c72);
+      color: #fff;
+      cursor: pointer;
+      font: 13px/1.2 Georgia, "Times New Roman", serif;
+    }
+    button.secondary {
+      background: linear-gradient(180deg, #283243, #161d29);
+      border-color: #43526b;
+    }
+    button:hover { filter: brightness(1.08); }
+    .summary {
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel);
+      padding: 10px 12px;
+    }
+    .card .label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-size: 11px;
+      margin-bottom: 6px;
+    }
+    .card .value {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .card .detail {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .stage {
+      padding: 12px;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 10px;
+      min-height: 300px;
+    }
+    .stage-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge {
+      border: 1px solid #36526f;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font: 12px/1 Consolas, monospace;
+      color: var(--accent);
+      background: rgba(27, 41, 60, 0.8);
+    }
+    .canvas-wrap {
+      position: relative;
+      min-height: 240px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 25% 25%, rgba(27, 58, 105, 0.24), transparent 24%),
+        radial-gradient(circle at 75% 70%, rgba(108, 40, 138, 0.18), transparent 28%),
+        var(--panel-2);
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .canvas-overlay {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .micro-badge {
+      border: 1px solid #36526f;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font: 11px/1 Consolas, monospace;
+      color: var(--text);
+      background: rgba(13, 18, 27, 0.75);
+    }
+    .log {
+      padding: 10px 12px;
+      min-height: 120px;
+      max-height: 180px;
+      overflow: auto;
+      background: rgba(12, 16, 22, 0.96);
+      font: 12px/1.45 Consolas, monospace;
+      white-space: pre-wrap;
+    }
+    .status-line {
+      color: var(--muted);
+    }
+    .status-line strong {
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <div>
+        <h1>Vellum Nebula</h1>
+        <p>Dedicated animated demo app for the Phase 1 graphics wrapper.</p>
+      </div>
+      <div class="toolbar">
+        <button id="btnRefresh">Refresh Capabilities</button>
+        <button id="btnCreate">Create Renderer</button>
+        <button id="btnRender" class="secondary">Render Frame</button>
+        <button id="btnAnimate" class="secondary">Animate</button>
+        <button id="btnPause" class="secondary">Pause</button>
+        <button id="btnRandomize" class="secondary">Randomize</button>
+        <button id="btnClear" class="secondary">Clear</button>
+        <button id="btnDestroy" class="secondary">Destroy</button>
+      </div>
+      <div class="controls">
+        <label>
+          Backend
+          <select id="backendSelect">
+            <option value="auto">auto</option>
+            <option value="webgpu">webgpu only</option>
+            <option value="webgl2">webgl2 only</option>
+            <option value="canvas2d">canvas2d only</option>
+          </select>
+        </label>
+        <label>
+          Density
+          <input id="densityRange" type="range" min="90" max="360" value="180" step="10">
+          <span id="densityValue">180</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="summary" id="summary"></section>
+
+    <section class="stage">
+      <div class="stage-head">
+        <div class="status-line"><strong id="status">Status:</strong> idle</div>
+        <div class="badge" id="backendBadge">No renderer</div>
+      </div>
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="probeCanvas"></canvas>
+        <div class="canvas-overlay">
+          <div class="micro-badge" id="fpsBadge">FPS --</div>
+          <div class="micro-badge" id="modeBadge">Mode auto</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="log" id="log">No activity yet.</section>
+  </div>
+
+  <script src="/sheet/4/coc/225/js/modules/gpu-layer.js"></script>
+  <script src="/sheet/4/coc/225/js/modules/gpu-effects-layer.js"></script>
+  <script src="app.js?v=0.2.0"></script>
+</body>
+</html>

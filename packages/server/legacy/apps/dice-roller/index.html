@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local Dice Roller</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#172321;color:#f7fbfb;font:15px system-ui;padding:18px}
+header,form,nav,section{display:flex;align-items:center;gap:6px;justify-content:space-between}
+header img{width:32px}header strong{margin-right:auto}small{color:#a8d7cc}
+input,button{min-width:0;font:inherit;padding:9px;border:1px solid #57706a;border-radius:5px;background:#293b38;color:inherit}
+input{flex:1;background:#101b19}button{cursor:pointer}button:hover{border-color:#ffcd66}form button{background:#ffd16e;color:#211b0d;font-weight:bold;padding-inline:22px}
+nav{margin:18px 0 10px;flex-wrap:wrap}nav button{flex:1;padding:8px 5px}
+output{display:block;text-align:center;font-size:56px;color:#ffd16e;font-weight:bold;margin-top:12px}
+p{text-align:center;overflow-wrap:anywhere;min-height:22px;margin-top:0}ol{padding:0;list-style:none}li{padding:10px 0;border-top:1px solid #38504b;overflow-wrap:anywhere}
+</style></head><body>
+<header><img alt="" src="icon.svg"><strong>Local dice</strong><small>Not TSim verified</small></header>
+<nav aria-label="Quick rolls"></nav>
+<form><input aria-label="Dice expression" maxlength="100" value="2d6+3" required><button>Roll</button></form>
+<output aria-live="polite">-</output><p></p>
+<section><strong>Recent rolls</strong><button id="clear">Clear</button></section><ol></ol>
+<script src="roll.js"></script><script src="app.js"></script>
+</body></html>

@@ -1,0 +1,21 @@
+{
+  "name": "Scratchpad",
+  "version": "1.0.2",
+  "description": "Keep a quick note between sessions on this device.",
+  "icon": "./icon.svg",
+  "url": "./index.html",
+  "permissions": [],
+  "windowPrefs": {
+    "width": 520,
+    "height": 430
+  },
+  "minSize": {
+    "width": 360,
+    "height": 320
+  },
+  "author": "Gisle Kirkhaug",
+  "license": "GPL 3.0",
+  "categories": [
+    "tools"
+  ]
+}

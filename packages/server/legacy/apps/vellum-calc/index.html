@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VellumOS Calc</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icon.svg" alt="" width="28" height="28">
+        <div>
+          <strong>VellumOS Calc</strong>
+          <span id="fileLabel">Untitled workbook</span>
+        </div>
+      </div>
+      <div class="save-state" id="saveState">Saved</div>
+    </header>
+
+    <nav class="menu-bar" aria-label="Spreadsheet menus">
+      <details class="menu">
+        <summary>File</summary>
+        <div class="menu-panel">
+          <button id="newBtn" type="button">New workbook</button>
+          <button id="openBtn" type="button">Open...</button>
+          <button id="saveBtn" type="button">Save</button>
+          <button id="saveAsBtn" type="button">Save As...</button>
+          <hr>
+          <button id="importCsvBtn" type="button">Import CSV...</button>
+          <button id="exportCsvBtn" type="button">Export CSV...</button>
+        </div>
+      </details>
+      <details class="menu">
+        <summary>Edit</summary>
+        <div class="menu-panel">
+          <button id="undoBtn" type="button">Undo</button>
+          <button id="redoBtn" type="button">Redo</button>
+          <button id="findBtn" type="button">Find / Replace</button>
+          <button id="formatPainterBtn" type="button">Format Painter</button>
+        </div>
+      </details>
+      <details class="menu">
+        <summary>View</summary>
+        <div class="menu-panel">
+          <button id="freezeTopBtn" type="button">Freeze Top Row</button>
+          <button id="freezeFirstBtn" type="button">Freeze First Column</button>
+          <button id="freezePanesBtn" type="button">Freeze Panes</button>
+          <button id="unfreezeBtn" type="button">Unfreeze</button>
+          <hr>
+          <button id="showAllBtn" type="button">Show Hidden Rows/Columns</button>
+        </div>
+      </details>
+      <details class="menu">
+        <summary>Sheet</summary>
+        <div class="menu-panel">
+          <button id="addSheetBtn" type="button">Add Sheet</button>
+          <button id="renameSheetBtn" type="button">Rename Sheet</button>
+          <button id="duplicateSheetBtn" type="button">Duplicate Sheet</button>
+          <button id="deleteSheetBtn" type="button">Delete Sheet</button>
+          <button id="moveSheetLeftBtn" type="button">Move Sheet Left</button>
+          <button id="moveSheetRightBtn" type="button">Move Sheet Right</button>
+          <hr>
+          <button id="hideRowBtn" type="button">Hide Row</button>
+          <button id="hideColBtn" type="button">Hide Column</button>
+        </div>
+      </details>
+      <details class="menu">
+        <summary>Format</summary>
+        <div class="menu-panel wide">
+          <button id="borderBtn" type="button">Borders</button>
+          <button id="mergeBtn" type="button">Merge Cells</button>
+          <button id="unmergeBtn" type="button">Unmerge Cells</button>
+          <button id="numberFormatBtn" type="button">Number Format...</button>
+          <button id="condFormatBtn" type="button">Conditional Formatting...</button>
+          <button id="validationBtn" type="button">Data Validation...</button>
+          <label class="menu-field">Cell Style
+            <select id="cellStyleSelect" aria-label="Cell style">
+              <option value="">Choose style</option>
+              <option value="normal">Normal</option>
+              <option value="header">Header</option>
+              <option value="total">Total</option>
+              <option value="warning">Warning</option>
+              <option value="input">Input</option>
+            </select>
+          </label>
+        </div>
+      </details>
+      <details class="menu">
+        <summary>Data</summary>
+        <div class="menu-panel">
+          <button id="sortAscBtn" type="button">Sort A-Z</button>
+          <button id="sortDescBtn" type="button">Sort Z-A</button>
+          <button id="sortDialogBtn" type="button">Multi-column Sort...</button>
+          <button id="filterBtn" type="button">Toggle Filter</button>
+          <button id="removeDupBtn" type="button">Remove Duplicates</button>
+          <button id="textColumnsBtn" type="button">Text to Columns...</button>
+          <button id="namedRangesBtn" type="button">Named Ranges...</button>
+        </div>
+      </details>
+    </nav>
+
+    <nav class="quickbar" aria-label="Quick formatting toolbar">
+      <section class="quick-group">
+        <select id="fontFamily" aria-label="Font family">
+          <option value="Arial">Arial</option>
+          <option value="Calibri">Calibri</option>
+          <option value="Segoe UI">Segoe UI</option>
+          <option value="Times New Roman">Times New Roman</option>
+          <option value="Consolas">Consolas</option>
+        </select>
+        <input id="fontSize" type="number" min="6" max="72" step="1" value="11" aria-label="Font size">
+        <button id="boldBtn" type="button" title="Bold">B</button>
+        <button id="italicBtn" type="button" title="Italic"><em>I</em></button>
+        <button id="underlineBtn" type="button" title="Underline"><u>U</u></button>
+        <input id="textColor" type="color" value="#111827" title="Text color">
+        <input id="fillColor" type="color" value="#ffffff" title="Fill color">
+      </section>
+      <section class="quick-group">
+        <select id="numberFormat" aria-label="Number format">
+          <option value="general">General</option>
+          <option value="number">Number</option>
+          <option value="currency">Currency</option>
+          <option value="percent">Percent</option>
+          <option value="date">Date</option>
+        </select>
+        <select id="align" aria-label="Horizontal alignment">
+          <option value="">Auto align</option>
+          <option value="left">Left</option>
+          <option value="center">Center</option>
+          <option value="right">Right</option>
+        </select>
+      </section>
+    </nav>
+
+    <div id="findPanel" class="find-panel" hidden>
+      <input id="findInput" type="search" placeholder="Find" aria-label="Find">
+      <input id="replaceInput" type="text" placeholder="Replace" aria-label="Replace">
+      <select id="findScope" aria-label="Find scope">
+        <option value="sheet">This sheet</option>
+        <option value="workbook">Workbook</option>
+      </select>
+      <label><input id="findCase" type="checkbox"> Case</label>
+      <button id="findPrevBtn" type="button">Prev</button>
+      <button id="findNextBtn" type="button">Next</button>
+      <button id="replaceBtn" type="button">Replace</button>
+      <button id="replaceAllBtn" type="button">Replace All</button>
+      <button id="closeFindBtn" type="button" aria-label="Close find">Close</button>
+      <span id="findStatus">No search</span>
+    </div>
+
+    <div class="formula-bar">
+      <input id="nameBox" class="name-box" value="A1" aria-label="Name box">
+      <div class="fx">fx</div>
+      <input id="formulaInput" class="formula-input" aria-label="Formula or value" spellcheck="false">
+      <div id="functionHint" class="function-hint">Ready</div>
+    </div>
+
+    <main class="work-area">
+      <aside class="side-panel">
+        <div class="panel-title">Workbook</div>
+        <div class="panel-note">Use Sheet menu or sheet tabs to manage sheets.</div>
+        <div class="panel-title">Compatibility</div>
+        <div id="warningsPanel" class="warnings">No warnings.</div>
+        <div class="panel-title">Data Rules</div>
+        <div id="rulesPanel" class="warnings">No filters or rules.</div>
+      </aside>
+
+      <section class="grid-wrap">
+        <div id="gridViewport" class="grid-viewport" tabindex="0" aria-label="Spreadsheet grid">
+          <div id="gridCanvas" class="grid-canvas"></div>
+          <input id="cellEditor" class="cell-editor" hidden spellcheck="false">
+        </div>
+        <div class="sheet-tabs" id="sheetTabs"></div>
+      </section>
+    </main>
+
+    <footer class="statusbar">
+      <span id="statusText">Ready.</span>
+      <span id="summaryText">Selection: A1</span>
+      <label>Zoom <input id="zoomInput" type="range" min="75" max="150" step="5" value="100"></label>
+    </footer>
+  </div>
+
+  <div id="formulaSuggest" class="formula-suggest" hidden></div>
+  <div id="contextMenu" class="context-menu" hidden></div>
+  <div id="filterPopup" class="context-menu filter-popup" hidden></div>
+  <datalist id="validationOptions"></datalist>
+
+  <dialog id="sortDialog" class="calc-dialog">
+    <form method="dialog">
+      <h2>Multi-column Sort</h2>
+      <label><input id="sortHasHeader" type="checkbox" checked> Selection has header row</label>
+      <div class="dialog-grid">
+        <label>Sort by <input id="sortCol1" type="text" value="A"></label>
+        <label>Direction
+          <select id="sortDir1"><option value="asc">Ascending</option><option value="desc">Descending</option></select>
+        </label>
+        <label>Then by <input id="sortCol2" type="text" placeholder="optional"></label>
+        <label>Direction
+          <select id="sortDir2"><option value="asc">Ascending</option><option value="desc">Descending</option></select>
+        </label>
+      </div>
+      <menu>
+        <button value="cancel">Cancel</button>
+        <button id="applySortDialogBtn" value="default" type="button">Apply Sort</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="conditionalDialog" class="calc-dialog">
+    <form method="dialog">
+      <h2>Conditional Formatting</h2>
+      <div class="dialog-grid">
+        <label>Rule
+          <select id="condType">
+            <option value="greater">Greater than</option>
+            <option value="less">Less than</option>
+            <option value="equal">Equal to</option>
+            <option value="contains">Contains text</option>
+            <option value="duplicate">Duplicate values</option>
+            <option value="colorScale">Color scale</option>
+          </select>
+        </label>
+        <label>Value <input id="condValue" type="text"></label>
+        <label>Fill <input id="condFill" type="color" value="#fef3c7"></label>
+        <label>Text <input id="condText" type="color" value="#111827"></label>
+      </div>
+      <menu>
+        <button value="cancel">Cancel</button>
+        <button id="clearCondBtn" type="button">Clear Rules</button>
+        <button id="applyCondBtn" value="default" type="button">Apply Rule</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="validationDialog" class="calc-dialog">
+    <form method="dialog">
+      <h2>Data Validation</h2>
+      <div class="dialog-grid">
+        <label>Type
+          <select id="validationType">
+            <option value="list">Dropdown list</option>
+            <option value="number">Number range</option>
+          </select>
+        </label>
+        <label>List values <input id="validationList" type="text" placeholder="Red, Green, Blue"></label>
+        <label>Min <input id="validationMin" type="number" step="any"></label>
+        <label>Max <input id="validationMax" type="number" step="any"></label>
+        <label><input id="validationRequired" type="checkbox"> Required</label>
+      </div>
+      <menu>
+        <button value="cancel">Cancel</button>
+        <button id="clearValidationBtn" type="button">Clear Validation</button>
+        <button id="applyValidationBtn" value="default" type="button">Apply Validation</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="namedRangesDialog" class="calc-dialog">
+    <form method="dialog">
+      <h2>Named Ranges</h2>
+      <div class="dialog-grid">
+        <label>Name <input id="namedRangeName" type="text" placeholder="SalesTotal"></label>
+        <label>Range <input id="namedRangeRef" type="text" placeholder="A1:B10"></label>
+      </div>
+      <div id="namedRangesList" class="dialog-list"></div>
+      <menu>
+        <button value="cancel">Close</button>
+        <button id="deleteNamedRangeBtn" type="button">Delete</button>
+        <button id="jumpNamedRangeBtn" type="button">Jump</button>
+        <button id="saveNamedRangeBtn" type="button">Save Name</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="numberFormatDialog" class="calc-dialog">
+    <form method="dialog">
+      <h2>Number Format</h2>
+      <div class="dialog-grid">
+        <label>Preset
+          <select id="formatPreset">
+            <option value="general">General</option>
+            <option value="number">Number</option>
+            <option value="currency">Currency</option>
+            <option value="percent">Percent</option>
+            <option value="date">Date</option>
+            <option value="custom">Custom</option>
+          </select>
+        </label>
+        <label>Decimals <input id="formatDecimals" type="number" min="0" max="12" value="2"></label>
+        <label><input id="formatThousands" type="checkbox" checked> Thousands</label>
+        <label>Currency <input id="formatCurrency" type="text" value="$"></label>
+        <label>Custom pattern <input id="formatPattern" type="text" placeholder="0.00"></label>
+      </div>
+      <menu>
+        <button value="cancel">Cancel</button>
+        <button id="applyNumberFormatBtn" value="default" type="button">Apply Format</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="textColumnsDialog" class="calc-dialog">
+    <form method="dialog">
+      <h2>Text to Columns</h2>
+      <div class="dialog-grid">
+        <label>Delimiter
+          <select id="textColumnsDelimiter">
+            <option value=",">Comma</option>
+            <option value=";">Semicolon</option>
+            <option value="tab">Tab</option>
+            <option value="custom">Custom</option>
+          </select>
+        </label>
+        <label>Custom <input id="textColumnsCustom" type="text" maxlength="4"></label>
+      </div>
+      <menu>
+        <button value="cancel">Cancel</button>
+        <button id="applyTextColumnsBtn" value="default" type="button">Split</button>
+      </menu>
+    </form>
+  </dialog>
+  <input id="localOpenInput" type="file" accept=".ods,.csv,text/csv,application/vnd.oasis.opendocument.spreadsheet" hidden>
+
+  <script src="../audiobook-player-vellum/coc-app-sdk.js"></script>
+  <script src="vendor/fflate/fflate.js"></script>
+  <script src="vendor/hyperformula/hyperformula.full.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
