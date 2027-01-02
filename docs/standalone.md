@@ -1,5 +1,7 @@
 # VellumOS in your browser
 
+[Open the desktop](https://pazuzu216.github.io/VellumOS/desktop/) directly or
+visit the [website](https://pazuzu216.github.io/VellumOS/) for installation options.
 The browser edition runs locally without an account or a TSim connection.
 Use the self-hosted edition for shared rooms, server storage and multiplayer.
 

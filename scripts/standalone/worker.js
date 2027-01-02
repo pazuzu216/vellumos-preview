@@ -15,6 +15,6 @@ self.addEventListener('fetch',e=>{
   const url=new URL(e.request.url);
   if(!url.href.startsWith(root)||e.request.method!=='GET')return;
   url.search='';
-  if(url.href===root)url.pathname+='index.html';
+  if(url.href===root||url.href===root+'desktop/')url.pathname+='index.html';
   e.respondWith(caches.open(cacheId).then(async c=>await c.match(url)||fetch(e.request)));
 });

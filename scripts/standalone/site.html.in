@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VellumOS | A desktop in your browser</title>
+<meta name="description" content="Try VellumOS in your browser or host a desktop for your group. Explore built-in apps, offline files and a shared virtual tabletop.">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<script>
+  // Existing installed shortcuts and room bookmarks still launch the desktop.
+  if(matchMedia('(display-mode: standalone)').matches || navigator.standalone ||
+    new URLSearchParams(location.search).has('room')){
+    location.replace('./desktop/'+location.search+location.hash);
+  }
+</script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header>
+<nav aria-label="Main">
+<a class="brand" href="./"><img src="icon-192.png" alt="" width="37" height="37">VellumOS</a>
+<a href="#features">Features</a><a href="#install">Install</a>
+<a href="https://github.com/pazuzu216/VellumOS/blob/main/docs/guide/README.md">User guide</a>
+<a href="https://github.com/pazuzu216/VellumOS">GitHub &#8599;</a>
+</nav>
+<div class="intro">
+<h1>VellumOS</h1>
+<p>A desktop in your browser. Write, draw, play and manage your files locally, or host a shared space for your next game night.</p>
+<div class="actions"><a class="primary" href="./desktop/">Try VellumOS <span aria-hidden="true">&#8594;</span></a><a class="secondary" href="#install">Installation guide</a></div>
+</div>
+</header>
+<main>
+<figure>
+<a href="./desktop/" aria-label="Open the VellumOS desktop"><img src="northwatch-desktop.png" alt="VellumOS desktop with the Northwatch island map in Paint and notes in Notepad"></a>
+</figure>
+<section id="features">
+<h2>Inside the desktop</h2>
+<div class="tools">
+<article><img src="icons/menu/paint.svg" alt=""><h3>Create and capture</h3><p>Sketch a map in Paint, keep session notes in Notepad or capture a window with the Screenshot Tool.</p></article>
+<article><img src="icons/menu/file-manager.svg" alt=""><h3>Files and media</h3><p>Organize documents, read PDFs and resume audiobooks. Download a backup of your files and map before switching devices.</p></article>
+<article><img src="icons/menu/programs.svg" alt=""><h3>Apps and emulators</h3><p>Open the App Store to install IPTV, DOS Machine, Dragon 32 or Amiga. Bring your own ROMs for Dragon 32 and Amiga.</p></article>
+</div>
+</section>
+<div class="tabletop"><section>
+<div><h2>Bring the table together</h2>
+<p>Explore Northwatch in Maps. Move a party of tokens, measure distances and save the scene in your browser.</p>
+<p>For multiplayer, host TSim with the Virtual Tabletop profile. Share maps, send private handouts and check <a href="https://github.com/pazuzu216/VellumOS/blob/main/docs/radio-noise.md">verifiable dice rolls</a> with your group.</p></div>
+<a href="northwatch-vtt.png"><img src="northwatch-vtt.png" loading="lazy" alt="Self-hosted tabletop with Northwatch, map tools and player rolls"></a>
+</section></div>
+<section id="install">
+<h2>Get started</h2>
+<div class="paths">
+<article><h3>Use this browser</h3>
+<p>No account or server needed. Your work stays in this browser profile.</p>
+<ol><li><a href="./desktop/">Open the desktop</a> and stay online until the offline package is ready.</li>
+<li>To install, choose Install app or Add to Home Screen in your browser, where supported.</li>
+<li>Use Start &gt; Local desktop to back up documents and your map.</li></ol>
+<a href="https://github.com/pazuzu216/VellumOS/blob/main/docs/standalone.md">Browser guide &#8594;</a></article>
+<article><h3>Host your own server</h3>
+<p>Run TSim on your computer for accounts, shared files and multiplayer.</p>
+<ol><li>Check the <a href="https://github.com/pazuzu216/VellumOS#install-on-windows">Windows prerequisites</a>, then extract the <a href="https://github.com/pazuzu216/VellumOS/releases/download/v0.1.0-preview.5/VellumOS-Windows-Preview.zip">Windows preview kit</a>.</li>
+<li>Run <code>Install.cmd</code>. Choose General or VTT, then local for a first session.</li>
+<li>Run <code>Start.cmd</code> and open the address it prints.</li></ol>
+<a href="https://github.com/pazuzu216/VellumOS#build-from-source">Build from source &#8594;</a></article>
+</div>
+</section>
+</main>
+<footer><a class="brand" href="./"><img src="icon-192.png" alt="" width="30" height="30">VellumOS</a>
+<a href="https://github.com/pazuzu216/VellumOS/blob/main/docs/app-development.md">Build an app</a>
+<a href="https://github.com/pazuzu216/VellumOS/releases">Releases</a>
+<a href="https://github.com/pazuzu216/VellumOS/blob/main/LICENSE">GPL-3.0</a></footer>
+</body>
+</html>

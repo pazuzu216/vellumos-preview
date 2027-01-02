@@ -4,15 +4,31 @@ server.listen(0,'127.0.0.1',async()=>{
   let browser;
   try{
     browser=await pw[name].launch();
-    const url=process.env.PAGES_TEST_URL||'http://127.0.0.1:'+server.address().port+'/VellumOS/';
-    if(name==='chromium')await require('./portrait.cjs')(browser,url);
+    const root=process.env.PAGES_TEST_URL||'http://127.0.0.1:'+server.address().port+'/VellumOS/';
+    const url=root+'desktop/';
+    if(name==='chromium'){
+      const site=await browser.newPage({serviceWorkers:'block'});
+      await site.goto(root);
+      for(const width of [320,390,1366]){
+        await site.setViewportSize({width,height:768});
+        assert.equal(await site.evaluate(()=>document.documentElement.scrollWidth),width);
+        assert.ok(await site.locator('figure img').evaluate(img=>img.naturalWidth>0));
+      }
+      const manifest=await (await site.request.get(root+'manifest.json')).json();
+      assert.equal(new URL(manifest.id,root).href,root);
+      assert.equal(new URL(manifest.start_url,root).href,url);
+      await site.click('.primary');
+      await site.waitForURL(url);
+      await site.close();
+      await require('./portrait.cjs')(browser,url);
+    }
     const context=await browser.newContext({viewport:{width:1366,height:768},hasTouch:true});
     let page=await context.newPage();
     page.setDefaultTimeout(process.env.PAGES_TEST_URL?90000:16000);
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     page.on('websocket',s=>errors.push(s.url()));
-    page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(url))errors.push(r.url().slice(0,100))});
+    page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(root))errors.push(r.url().slice(0,100))});
     page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url().slice(0,100))});
     await context.addInitScript(()=>{if(window!==top)return;window.testStorage=localStorage});
     if(name==='chromium')await page.addInitScript(()=>{

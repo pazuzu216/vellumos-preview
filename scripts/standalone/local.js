@@ -33,7 +33,7 @@ if(indexedDB.databases){
   const list=indexedDB.databases.bind(indexedDB);
   indexedDB.databases=async()=> (await list()).filter(x=>x.name.startsWith(prefix)).map(x=>({...x,name:x.name.slice(prefix.length)}));
 }
-const root=new URL('./',location.href);
+const root=new URL('./',document.baseURI);
 // Install in the background, without delaying desktop startup.
 document.addEventListener('DOMContentLoaded',()=>{
   const startup=window.VellumSafeStartup;
@@ -247,7 +247,7 @@ window.addEventListener('load',()=>{
 });
 const request=window.fetch.bind(window);
 window.fetch=(input,...args)=>{
-  const url=new URL(input.url||input,location.href);
+  const url=new URL(input.url||input,document.baseURI);
   if(!url.href.startsWith(root.href)&&!['blob:','data:'].includes(url.protocol))
     return Promise.resolve(new Response(null,{status:404}));
   return request(input,...args);

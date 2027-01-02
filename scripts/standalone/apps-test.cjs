@@ -6,7 +6,8 @@ server.listen(0,'127.0.0.1',async()=>{
   let browser;
   try{
     browser=await chromium.launch();
-    const url=process.env.PAGES_TEST_URL||'http://127.0.0.1:'+server.address().port+'/VellumOS/';
+    const root=process.env.PAGES_TEST_URL||'http://127.0.0.1:'+server.address().port+'/VellumOS/';
+    const url=root+'desktop/';
     const page=await browser.newPage({viewport:{width:1500,height:940},serviceWorkers:'block'});
     page.setDefaultTimeout(60000);
     page.on('console',m=>{if(m.type()==='error')console.log('browser:',m.text().slice(0,140))});
@@ -15,7 +16,7 @@ server.listen(0,'127.0.0.1',async()=>{
     page.on('response',r=>{if(r.status()>=400)console.error(r.status(),r.url().slice(0,110))});
     await page.route('**/*',route=>{
       const req=route.request().url();
-      if(req.startsWith(url)||!req.startsWith('http'))return route.continue();
+      if(req.startsWith(root)||!req.startsWith('http'))return route.continue();
       if(req.includes('Free-TV/IPTV'))return route.fulfill({contentType:'text/plain',headers:{'access-control-allow-origin':'*'},body:'#EXTM3U\n#EXTINF:-1,Local test channel\nhttps://example.org/test.m3u8\n'});
       console.log('External request',new URL(req).origin);return route.abort();
     });

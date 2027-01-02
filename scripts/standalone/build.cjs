@@ -150,8 +150,19 @@ edit('apps/ttrpg-map/index.html','src="/shared/','src="../../shared/');
 edit('apps/ttrpg-map/index.html','<head>','<head><script src="../../northwatch.js"></script>');
 edit('apps/ttrpg-map/js/app.js','if (object.label && !terrain) {','if (object.label && !terrain && zoom>2) {');
 edit('apps/ttrpg-map/js/app.js','async function boot() {','async function boot() {\n'+fs.readFileSync(__dirname+'/map-body.js','utf8')+'\nreturn;');
+// Keep asset URLs, installed app references and the PWA identity stable.
+write(wm,fs.readFileSync(out+wm,'utf8').replace(/, (?:window\.)?location\.href\)/g,', document.baseURI)'));
+edit('index.html','<head>','<head><base href="../">');
+for(const module of ['content-security','app-registry','asset-store']){
+  const file='js/modules/vellum-'+module+'.js';
+  write(file,fs.readFileSync(out+file,'utf8').replace(/(?:global|window)\.location\.href/g,'document.baseURI'));
+}
+copy(out+'index.html','desktop/index.html');
+copy(__dirname+'/site.html.in','index.html');
+copy(__dirname+'/site.css','site.css');
+for(const f of ['northwatch-desktop.png','northwatch-vtt.png'])copy('docs/'+f,f);
 const {share_target,...manifest}=JSON.parse(fs.readFileSync(desktop+'manifest.json'));
-write('manifest.json',JSON.stringify({...manifest,id:'./',scope:'./',start_url:'./',description:'Local VellumOS desktop'}));
+write('manifest.json',JSON.stringify({...manifest,id:'./',scope:'./',start_url:'./desktop/',description:'Local VellumOS desktop'}));
 const files=fs.readdirSync(out,{recursive:true}).filter(f=>fs.statSync(out+f).isFile()).sort();
 const hash=crypto.createHash('sha256');
 for(const f of files)hash.update(f.replaceAll('\\','/')).update(fs.readFileSync(out+f));

@@ -1,6 +1,6 @@
 # VellumOS
 
-**[Try VellumOS in your browser](https://pazuzu216.github.io/VellumOS/)** | [Browser edition guide](docs/standalone.md)
+**[Try VellumOS in your browser](https://pazuzu216.github.io/VellumOS/desktop/)** | [Website](https://pazuzu216.github.io/VellumOS/) | [Browser edition guide](docs/standalone.md)
 
 No account or server setup needed. Sketch in Paint, edit the session notes
 or move tokens in Northwatch with Maps. Changes stay in this browser
