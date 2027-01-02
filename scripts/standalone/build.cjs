@@ -112,6 +112,16 @@ for(const file of ['pdf.min.mjs','pdf.worker.min.mjs'])copy(pdf+'build/'+file,'p
 copy(pdf+'LICENSE','pdf/LICENSE');
 const reader='js/features/vellum-pdf-reader.js';
 const wm='js/ui/window-manager.js';
+// A background cache install can outlast the startup watchdog.
+edit('js/modules/vellum-safe-startup.js',"if (record.probeStatus !== 'checking') return;",
+  "if (record.probeStatus !== 'checking' || (record.id === 'cache' && record.probeDetails?.installing)) return;");
+edit(wm,'var startupStatus = startup.mode',`const offline=(startup.subsystems||[]).find(record=>record.id==='cache');
+    if(offline){
+        cacheText=offline.message;
+        cacheStatus=offline.status==='ready'?'ok':offline.status==='checking'?'info':'warning';
+    }
+    var startupStatus = startup.mode`);
+edit(wm,"recoveryCenterStatusDot(socketStatus) + escapeAppText(socketText)","recoveryCenterStatusDot('info') + 'Local desktop'");
 // local.js registers the static worker; the server's upgrade protocol doesn't apply.
 edit('js/app.js',"if ('serviceWorker' in navigator) {","if (false) {");
 edit(audio+'index.html','/sheet/4/coc/225/js/','../../js/');

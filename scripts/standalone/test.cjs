@@ -15,9 +15,29 @@ server.listen(0,'127.0.0.1',async()=>{
     page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(url))errors.push(r.url().slice(0,100))});
     page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url().slice(0,100))});
     await context.addInitScript(()=>{if(window!==top)return;window.testStorage=localStorage});
+    if(name==='chromium')await page.addInitScript(()=>{
+      if(window!==top)return;
+      const sw=navigator.serviceWorker;
+      const register=sw.register.bind(sw);
+      sw.register=()=>new Promise((resolve,reject)=>{
+        window.failRegistration=()=>{
+          sw.register=register;
+          reject(Error('Simulated registration failure'));
+        };
+      });
+    });
     await page.addInitScript(()=>localStorage.setItem('tracker-test','safe'));
     await page.goto(url);
     await page.waitForFunction(()=>document.querySelector('#notepadTextarea_1')?.value.includes('NORTHWATCH'));
+    if(name==='chromium'){
+      await page.waitForFunction(()=>window.failRegistration&&VellumSafeStartup.getSnapshot().phase==='complete');
+      const cache=()=>page.evaluate(()=>VellumSafeStartup.getSnapshot().subsystems.find(s=>s.id==='cache'));
+      assert.equal((await cache()).status,'checking');
+      await page.evaluate(()=>window.failRegistration());
+      assert.equal((await cache()).status,'degraded');
+      assert.match((await cache()).message,/Simulated registration failure/);
+      await page.evaluate(()=>VellumSafeStartup.retry('cache'));
+    }
     await page.locator('#notepadTextarea_1').fill('Keep my changes');
     await page.locator('#paintCanvas_1').evaluate(canvas=>{
       const box=canvas.getBoundingClientRect(),before=canvas.toDataURL();
@@ -47,6 +67,7 @@ server.listen(0,'127.0.0.1',async()=>{
       if(remote.length)throw Error('Remote backup operations: '+remote.join(', '));
     });
     await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:process.env.PAGES_TEST_URL?300000:120000});
+    await page.waitForFunction(()=>VellumSafeStartup.getSnapshot().subsystems.some(s=>s.id==='cache'&&s.status==='ready'));
     async function checkBackupTray(){
       assert.equal(await page.evaluate(()=>!!(window.dirMirror||window.mirrorMountManager||window.BackupManager)),false);
       await page.click('#localBackupTray');

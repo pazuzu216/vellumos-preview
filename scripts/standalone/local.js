@@ -34,6 +34,50 @@ if(indexedDB.databases){
   indexedDB.databases=async()=> (await list()).filter(x=>x.name.startsWith(prefix)).map(x=>({...x,name:x.name.slice(prefix.length)}));
 }
 const root=new URL('./',location.href);
+// Install in the background, without delaying desktop startup.
+document.addEventListener('DOMContentLoaded',()=>{
+  const startup=window.VellumSafeStartup;
+  const sw=navigator.serviceWorker;
+  const url=new URL('sw.js',root).href;
+  const controlled=()=>sw?.controller?.scriptURL===url;
+  let timer;
+  const ready={status:'ready',message:'Offline desktop ready.'};
+  const installing={status:'checking',message:'Preparing offline desktop...',details:{installing:true}};
+  function finish(error){
+    clearTimeout(timer);
+    timer=null;
+    const state=controlled()?ready:{status:'degraded',message:error,action:'Check your connection and browser storage, then retry.'};
+    startup.report('cache',state.status,state);
+  }
+  async function register(){
+    try{
+      const registration=await sw.register(url,{scope:root.href});
+      if(controlled())return finish();
+      const worker=registration.installing||registration.waiting||registration.active;
+      if(!worker)return finish('No offline worker was installed.');
+      function changed(){
+        if(controlled())finish();
+        else if(worker.state==='redundant')finish('The offline package could not be installed.');
+        else if(worker.state==='activated')finish('Reload this tab to activate offline access.');
+      }
+      worker.addEventListener('statechange',changed);
+      changed();
+    }catch(error){
+      finish('Offline registration failed: '+error.message);
+    }
+  }
+  startup.configure({probeCache(){
+    if(!sw||!window.caches)return {status:'degraded',message:'Offline storage is unavailable in this browser.'};
+    if(controlled())return ready;
+    if(!timer){
+      timer=setTimeout(()=>finish('Offline installation timed out.'),300000);
+      setTimeout(register,0);
+    }
+    return installing;
+  }});
+  sw?.addEventListener('controllerchange',()=>{if(controlled())finish()});
+  if(controlled())sw.register(url,{scope:root.href}).catch(console.warn);
+});
 // Paint uses mouse coordinates for all of its drawing tools.
 let activeCanvas;
 for(const [kind,mouse] of Object.entries({touchstart:'mousedown',touchmove:'mousemove',touchend:'mouseup',touchcancel:'mouseup'})){
@@ -50,7 +94,6 @@ for(const [kind,mouse] of Object.entries({touchstart:'mousedown',touchmove:'mous
 window.addEventListener('load',()=>{
   // Session restore can show the PDF panel without invoking its menu launcher.
   window.VellumLazyFeatures.load('pdf').then(()=>window.initPdfReaderPanel()).catch(console.error);
-  navigator.serviceWorker?.register('./sw.js',{scope:'./'}).catch(console.error);
   const dialog=document.createElement('dialog');
   dialog.id='localDesktopDialog';
   document.body.append(dialog);
