@@ -58,6 +58,7 @@ jobs:
       - run: npm audit --audit-level=high
       - run: node node_modules/jest/bin/jest.js --config packages/tests/jest.config.cjs --runInBand --runTestsByPath packages/tests/src/vellumos_room_window_memory.test.ts packages/tests/src/release_log_privacy.test.ts
       - run: node --test scripts/vellumos-dependency-security.test.cjs
+      - run: node node_modules/jest/bin/jest.js --config packages/tests/jest.config.cjs --runInBand --runTestsByPath packages/tests/src/video_sync_identity.test.ts
       - run: npm run vellumos:build
       - run: npm run build
       - run: node --test scripts/diagnostic-roles.test.cjs

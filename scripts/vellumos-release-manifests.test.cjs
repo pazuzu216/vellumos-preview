@@ -141,6 +141,7 @@ test('preview catalogs contain all approved apps and only the current VTT inbox'
   assert.ok(!Object.keys(manifest.files).some(f => f.includes('/bridge-tester')));
   const ids = 'audiobook-player-vellum broadcast connection-diagnostics entropy-admin game-commands keeper-handouts mobile-shake-entropy player-handouts player-rolls ttrpg-map'.split(' ');
   const general = 'audiobook-player-vellum connection-diagnostics vellum-calc vellum-editor graphics-nebula shader-lab isolated-scratchpad sheet-designer dice-roller'.split(' ');
+  general.push('initiative-tracker', 'vellum-video-sync');
   ids.push(...general.slice(2), 'hyborisk-t12-sheet');
   for (const file of ['packages/server/legacy/apps/catalog.json', r.DESKTOP + 'test-apps/app-store-catalog.json']) {
     const { apps } = JSON.parse(fs.readFileSync(path.join(root, file)));

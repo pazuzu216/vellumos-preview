@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vellum Video Sync</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#151a20;color:white;font:14px system-ui;display:flex;flex-direction:column;height:100dvh}
+header,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px}
+header img{width:30px}input{max-width:100%;min-width:0;flex:1 1 195px}
+button,::file-selector-button{background:#31404c;color:#fff;padding:8px 12px;border:1px solid #506275;border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:#14644f;border-color:#60c5a0}
+video{flex:1;min-height:0;width:100%;background:#06080a}
+output{color:#b7d4de;overflow-wrap:anywhere}
+</style></head>
+<body>
+<header><img alt="" src="icon.svg"><strong>Video Sync</strong><input aria-label="Local video" type="file" accept="video/*"></header>
+<video playsinline controls></video>
+<footer><button id="lead" disabled>Lead</button><button id="follow" disabled>Follow</button><button id="solo" aria-pressed="true">Solo</button><output>Local playback</output></footer>
+<script src="local.js"></script></body></html>

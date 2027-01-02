@@ -1,0 +1,28 @@
+{
+  "id": "vellum-video-sync",
+  "name": "Vellum Video Sync",
+  "icon": "./icon.svg",
+  "iconName": null,
+  "url": "./index.html",
+  "version": "0.1.29",
+  "description": "Shared VellumOS video player for public_html videos with synchronized play, pause, stop, seek, and latency-aware drift correction.",
+  "permissions": [
+    "storage",
+    "network"
+  ],
+  "windowPrefs": {
+    "width": 1180,
+    "height": 760
+  },
+  "minSize": {
+    "width": 760,
+    "height": 520
+  },
+  "author": "Gisle Kirkhaug",
+  "license": "GPL 3.0",
+  "categories": [
+    "media",
+    "tools",
+    "games"
+  ]
+}

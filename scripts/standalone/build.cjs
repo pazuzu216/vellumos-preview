@@ -47,7 +47,7 @@ const apps=[
 apps.push({name:audiobook.name,version:audiobook.version,icon:audio+'icon.png',
   manifestUrl:audio+'manifest.json',description:'Listen to local audiobooks and resume playback.'});
 require('./runtimes.cjs')({write,copy,apps,legacy});
-const extra=['vellum-calc','vellum-editor','graphics-nebula','shader-lab','isolated-scratchpad','sheet-designer','dice-roller','hyborisk-t12-sheet'];
+const extra=['vellum-calc','vellum-editor','graphics-nebula','shader-lab','isolated-scratchpad','sheet-designer','dice-roller','hyborisk-t12-sheet','initiative-tracker'];
 for(const id of extra){
   const dir='apps/'+id+'/';
   copy(legacy+dir,dir);
@@ -74,6 +74,17 @@ for(const id of extra){
     .replaceAll('src="/sheet/4/coc/225/','src="../../')
     .replaceAll('src="/shared/','src="../../shared/'));
 }
+const video='apps/vellum-video-sync/';
+const localVideo=JSON.parse(fs.readFileSync(legacy+video+'manifest.json'));
+localVideo.permissions=[];
+localVideo.minSize={width:320,height:300};
+localVideo.description='Play a local file and sync with another tab in this browser.';
+write(video+'manifest.json',JSON.stringify(localVideo));
+copy(legacy+video+'icon.svg',video+'icon.svg');
+copy(__dirname+'/video-local.html.in',video+'index.html');
+copy(__dirname+'/video-local.js',video+'local.js');
+apps.push({name:localVideo.name,version:localVideo.version,description:localVideo.description,
+  icon:video+'icon.svg',manifestUrl:video+'manifest.json'});
 write('apps/catalog.json',JSON.stringify({version:1,name:'Local',apps}));
 for(const f of ['LICENSE','THIRD_PARTY_NOTICES.md','docs/twilight.png'])copy(f,path.basename(f));
 for(const f of ['local.js','northwatch.js','local.css','backup.js'])copy(__dirname+'/'+f,f);

@@ -1,0 +1,11 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <radialGradient id="boom" cx="0.5" cy="0.4" r="0.7">
+      <stop offset="0" stop-color="#fff7ed"/>
+      <stop offset="0.5" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#ef4444"/>
+    </radialGradient>
+  </defs>
+  <path d="M12 2l2.5 4.5 5-1-2.2 4.6 4.2 2-4.2 2 2.2 4.6-5-1L12 22l-2.5-4.5-5 1 2.2-4.6-4.2-2 4.2-2-2.2-4.6 5 1z" fill="url(#boom)" stroke="#7f1d1d" stroke-width="0.7"/>
+  <circle cx="12" cy="12" r="3" fill="#fff7ed" opacity="0.9"/>
+</svg>

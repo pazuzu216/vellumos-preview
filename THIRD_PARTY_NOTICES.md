@@ -4,6 +4,9 @@ This inventory supplements the license files shipped with VellumOS and its depen
 
 ## Included Vendored Components
 
+Vellum Video Sync includes hls.js 1.6.16, distributed under Apache-2.0.
+See [hls.js license](packages/server/legacy/apps/vellum-video-sync/vendor/hls/hls.LICENSE).
+
 Under `packages/server/legacy/apps/`, VellumOS Calc includes HyperFormula
 (GPL v3 option, `vellum-calc/vendor/hyperformula/LICENSE.txt`). Calc and
 Editor include fflate (MIT; each has a `vendor/fflate/LICENSE`).

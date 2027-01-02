@@ -222,7 +222,7 @@ function verifyCandidate(root) {
     const approved = manifest.components.filter(c => c.startsWith('app:')).map(c => '/apps/' + c.slice(4) + '/manifest.json').sort();
     for (const catalog of [LEGACY + 'apps/catalog.json', DESKTOP + 'test-apps/app-store-catalog.json']) {
       const entries = parseJson(fs.readFileSync(path.join(root, catalog))).apps;
-      if (approved.length !== 18 || JSON.stringify(approved) !== JSON.stringify(entries.map(a => a.manifestUrl).sort()))
+      if (approved.length !== 20 || JSON.stringify(approved) !== JSON.stringify(entries.map(a => a.manifestUrl).sort()))
         fail('INVALID_PREVIEW_CATALOG', catalog);
     }
   }

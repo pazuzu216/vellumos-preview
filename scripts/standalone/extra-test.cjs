@@ -1,13 +1,14 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const server=require('./serve.cjs');
-const ids=['vellum-calc','vellum-editor','graphics-nebula','shader-lab','isolated-scratchpad','sheet-designer','dice-roller','hyborisk-t12-sheet'];
+const ids=['initiative-tracker','vellum-video-sync','vellum-calc','vellum-editor','graphics-nebula','shader-lab','isolated-scratchpad','sheet-designer','dice-roller','hyborisk-t12-sheet'];
 server.listen(0,'127.0.0.1',async()=>{
  let browser;
  try{
   browser=await chromium.launch();
   const root=process.env.PAGES_TEST_URL||'http://127.0.0.1:'+server.address().port+'/VellumOS/';
-  const page=await browser.newPage({viewport:{width:1500,height:940}});
+  const context=await browser.newContext({viewport:{width:1500,height:940}});
+  const page=await context.newPage();
   page.setDefaultTimeout(process.env.PAGES_TEST_URL?120000:25000);
   const errors=[];
   page.on('pageerror',e=>{console.error(e.stack?.slice(0,380));errors.push(e.message)});
@@ -37,6 +38,61 @@ server.listen(0,'127.0.0.1',async()=>{
     await page.waitForTimeout(900);
     const f=page.frames().find(f=>f.url().includes('/'+id+'/index.html'));
     assert.ok(f,id);
+    if(id==='initiative-tracker'){
+      for(const [name,score] of [['Alex',5],['Kim',12],['Sam',12]]){
+        await frame.locator('#name').fill(name);
+        await frame.locator('#score').fill(String(score));
+        await frame.locator('#add').click();
+      }
+      const active=()=>frame.locator('li[aria-current=true] button').first().textContent();
+      await frame.locator('#next').click();
+      assert.equal(await active(),'Kim');
+      await frame.locator('#next').click();
+      assert.equal(await active(),'Sam');
+      await f.evaluate(()=>location.reload());
+      assert.equal(await active(),'Sam');
+      await frame.locator('#next').click();
+      await frame.locator('#next').click();
+      assert.equal(await frame.locator('#round').innerText(),'Round 2');
+      await frame.locator('#prev').click();
+      assert.equal(await active(),'Alex');
+      await frame.locator('#order').selectOption('1');
+      assert.equal(await frame.locator('li button').first().innerText(),'Alex');
+    }
+    if(id==='vellum-video-sync'){
+      const bytes=await f.evaluate(async()=>{
+        const canvas=document.createElement('canvas');
+        canvas.width=canvas.height=64;
+        const ctx=canvas.getContext('2d');
+        const rec=new MediaRecorder(canvas.captureStream(10),{mimeType:'video/webm'});
+        const chunks=[];
+        rec.ondataavailable=e=>chunks.push(e.data);
+        const finished=new Promise(resolve=>rec.onstop=resolve);
+        rec.start();
+        for(let i=0;i<30;i++){
+          ctx.fillStyle=i%2?'#456':'#abc';
+          ctx.fillRect(0,0,64,64);
+          await new Promise(resolve=>setTimeout(resolve,100));
+        }
+        rec.stop();await finished;
+        return Array.from(new Uint8Array(await new Blob(chunks).arrayBuffer()));
+      });
+      const peer=await context.newPage();
+      await peer.goto(root+'apps/vellum-video-sync/index.html');
+      for(const tab of [f,peer]){
+        await tab.locator('input').setInputFiles({name:'test.webm',mimeType:'video/webm',buffer:Buffer.from(bytes)});
+        await tab.waitForFunction(()=>document.querySelector('video').readyState>=2);
+      }
+      await peer.click('#follow');
+      await frame.locator('#lead').click();
+      await f.evaluate(()=>document.querySelector('video').play());
+      await peer.waitForFunction(()=>document.querySelector('video').currentTime>0.1);
+      await f.evaluate(()=>document.querySelector('video').pause());
+      await peer.waitForFunction(()=>document.querySelector('video').paused);
+      await f.evaluate(()=>{document.querySelector('video').currentTime=1.2});
+      await peer.waitForFunction(()=>Math.abs(document.querySelector('video').currentTime-1.2)<0.1);
+      await peer.close();
+    }
     if(id==='vellum-calc'){
       await frame.locator('#formulaInput').fill('=7*6');
       await frame.locator('#formulaInput').press('Enter');

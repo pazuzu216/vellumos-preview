@@ -4,6 +4,24 @@
   "updated": "2026-05-17",
   "apps": [
     {
+      "name": "Vellum Video Sync",
+      "version": "0.1.29",
+      "description": "Synchronize playback of shared videos in your TSim session.",
+      "author": "Gisle Kirkhaug",
+      "categories": ["media"],
+      "icon": "/apps/vellum-video-sync/icon.svg",
+      "manifestUrl": "/apps/vellum-video-sync/manifest.json"
+    },
+    {
+      "name": "Initiative Tracker",
+      "version": "1.0.0",
+      "description": "Track turns and rounds in a local encounter, with high or low initiative first.",
+      "author": "Gisle Kirkhaug",
+      "categories": ["tools"],
+      "icon": "/apps/initiative-tracker/icon.svg",
+      "manifestUrl": "/apps/initiative-tracker/manifest.json"
+    },
+    {
       "name": "Audiobook Player for Vellum",
       "icon": "/apps/audiobook-player-vellum/icon.png",
       "iconName": null,

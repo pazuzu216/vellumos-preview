@@ -20,6 +20,14 @@ Open **Start > App Store** to launch built-in tools or install an app.
   Some effects require WebGL2. Choose **Animate** to start.
 - **Sheet Designer** creates custom layouts from a reference image.
   Use **Export JSON** to keep a copy.
+- **Initiative Tracker** stores a local encounter. Add names and scores,
+  choose the order, then use **Start** and **Next turn**. Select a name
+  to change the active participant. Equal scores keep their original order.
+- **Vellum Video Sync** plays local files. Open the same file in two tabs
+  in one browser profile, choose **Lead** in one and **Follow** in the other.
+  Matching uses the file name and size. The video stays on your device.
+  For separate computers, use the TSim edition with a GM and a shared
+  video URL such as `/~user/movie.mp4` accessible to all players.
 - **Local Dice Roller** accepts expressions such as `2d6+3`. **Skokk RPG**
   is a Norwegian T12 sheet with a journal and inventory. Both roll locally,
   without server verification, shared history or player synchronization.

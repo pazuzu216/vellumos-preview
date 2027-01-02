@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Initiative Tracker</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#192326;color:#eef6f5;font:14px system-ui;padding:14px}
+header,section,footer,li{display:flex;align-items:center;gap:6px}
+header,footer{justify-content:space-between}header{margin-bottom:14px}footer{margin-top:12px}
+input,select,button{font:inherit;background:#253438;color:inherit;padding:8px;border:1px solid #536668;border-radius:5px;min-width:0}
+button{cursor:pointer}button:hover{border-color:#ffcf75}button:disabled{opacity:.45;cursor:default}
+input[type=number]{width:72px}#name,li button:first-child{flex:1;text-align:left;overflow-wrap:anywhere}
+ol{list-style:none;padding:0;margin:12px 0}li{padding:5px;border-bottom:1px solid #395050}
+li[aria-current=true]{background:#205a52;border-left:3px solid #7ee9c8}
+li button:first-child{background:none;border:none}li button:last-child{font-size:18px}
+#next,#add{background:#ffce74;color:#162121;font-weight:bold}output{display:block;padding:10px 0;color:#a8ead9;overflow-wrap:anywhere}
+</style></head><body>
+<header><strong id="round"></strong><select id="order" aria-label="Initiative order"><option value="-1">Highest first</option><option value="1">Lowest first</option></select></header>
+<section><input id="name" maxlength="80" placeholder="Name" aria-label="Name"><input id="score" type="number" placeholder="Init" aria-label="Initiative" step="any"><button id="add">Add</button></section>
+<output aria-live="polite"></output>
+<ol></ol>
+<footer><button id="clear">Clear</button><button id="prev">Previous</button><button id="next">Next turn</button></footer>
+<script src="app.js"></script></body></html>

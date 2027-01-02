@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script src="../vellum-app-lifecycle.js?v=1.4.0"></script>
+  <script src="/sheet/4/coc/225/js/modules/vellum-monotonic-time.js?v=1.0.0"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vellum Video Sync</title>
+  <link rel="icon" href="icon.svg?v=0.1.29" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=0.1.29">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icon.svg?v=0.1.29" alt="" class="brand-icon">
+        <div>
+          <h1>Vellum Video Sync</h1>
+          <p id="topStatus">Ready</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="shareChatBtn" type="button" class="secondary gm-control-action">Share to Chat</button>
+        <button id="takeControlBtn" type="button" class="secondary gm-control-action">Take Control</button>
+      </div>
+    </header>
+
+    <main class="main-layout">
+      <section class="stage-panel">
+        <div class="video-stage" id="videoStage">
+          <video id="video" playsinline></video>
+          <div id="stageOverlay" class="stage-overlay">
+            <strong>No video loaded</strong>
+            <span>Use a same-server public_html URL such as /~user/video.mp4.</span>
+          </div>
+          <button id="gestureBtn" type="button" class="gesture-btn hidden">Click to allow playback</button>
+          <button id="fullscreenExitBtn" type="button" class="fullscreen-exit-btn">Restore</button>
+        </div>
+
+        <div class="transport">
+          <button id="playPauseBtn" type="button" class="primary gm-control-action">Play</button>
+          <button id="stopBtn" type="button" class="gm-control-action">Stop</button>
+          <span id="busyIndicator" class="busy-indicator hidden" aria-live="polite"><span></span>Working</span>
+          <input id="timeline" class="gm-control-action" type="range" min="0" max="1000" value="0" aria-label="Timeline">
+          <span id="timeLabel">00:00 / 00:00</span>
+          <button id="muteBtn" type="button">Mute</button>
+          <input id="volumeInput" type="range" min="0" max="100" value="80" aria-label="Local volume">
+          <button id="fullscreenBtn" type="button">Maximize</button>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <section id="videoConfigCard" class="panel-card gm-control-card">
+          <h2>Video</h2>
+          <label>
+            <span>public_html URL</span>
+            <input id="videoUrlInput" type="url" spellcheck="false" placeholder="/~user/movie.mp4">
+          </label>
+          <label>
+            <span>Title</span>
+            <input id="videoTitleInput" type="text" placeholder="Shared video">
+          </label>
+          <div class="button-row">
+            <button id="loadBtn" type="button" class="primary">Load</button>
+            <button id="copyLinkBtn" type="button">Copy Link</button>
+          </div>
+          <p id="videoStatus" class="hint">Large MP4/WebM files need HTTP byte-range support. HLS/m3u8 is recommended for very large videos.</p>
+        </section>
+
+        <section id="sessionCard" class="panel-card session-card">
+          <h2>Session</h2>
+          <label class="advanced-sync-control">
+            <span>Session ID</span>
+            <input id="sessionInput" type="text" spellcheck="false">
+          </label>
+          <div class="button-row advanced-sync-control">
+            <button id="joinBtn" type="button">Join Session</button>
+            <button id="newSessionBtn" type="button">New Session</button>
+          </div>
+          <dl class="status-grid">
+            <dt>Mode</dt><dd id="modeLabel">Detecting</dd>
+            <dt>Controller</dt><dd id="controllerLabel">None</dd>
+            <dt>Peers</dt><dd id="peerLabel">0</dd>
+            <dt>Latency</dt><dd id="latencyLabel">-</dd>
+            <dt>Drift</dt><dd id="driftLabel">-</dd>
+          </dl>
+        </section>
+
+        <section class="panel-card participants-card">
+          <div class="panel-title-row">
+            <h2>Participants</h2>
+            <div class="panel-actions">
+              <button id="resyncAllBtn" type="button">Resync All</button>
+              <span id="participantCount" class="count-pill">1</span>
+            </div>
+          </div>
+          <div id="participantsList" class="participants-list"></div>
+        </section>
+
+        <section id="syncCard" class="panel-card sync-card">
+          <h2>Sync</h2>
+          <label class="advanced-sync-control">
+            <span>Lead time</span>
+            <select id="leadSelect">
+              <option value="350">350 ms</option>
+              <option value="750" selected>750 ms</option>
+              <option value="1200">1200 ms</option>
+              <option value="1800">1800 ms</option>
+            </select>
+          </label>
+          <label class="toggle-row advanced-sync-control">
+            <input id="followInput" type="checkbox" checked>
+            <span>Follow remote controller</span>
+          </label>
+          <p id="syncStatus" class="hint">Waiting for session traffic.</p>
+        </section>
+
+        <section id="activityCard" class="panel-card log-card is-collapsed">
+          <div class="panel-title-row">
+            <div class="activity-title">
+              <h2>Activity</h2>
+              <span id="activityCount" class="count-pill activity-count">0</span>
+            </div>
+            <div class="panel-actions">
+              <button id="activityToggleBtn" type="button" aria-expanded="false">Show</button>
+              <button id="clearLogBtn" type="button">Clear</button>
+            </div>
+          </div>
+          <div id="logOutput" class="log-output"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="vendor/hls/hls.min.js?v=0.1.29"></script>
+  <script src="debug-metrics.js?v=0.1.29"></script>
+  <script src="host-bridge.js?v=0.1.29"></script>
+  <script src="sync-session.js?v=0.1.29"></script>
+  <script src="app.js?v=0.1.29"></script>
+</body>
+</html>

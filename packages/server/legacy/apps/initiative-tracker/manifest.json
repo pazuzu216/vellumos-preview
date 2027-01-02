@@ -1,0 +1,21 @@
+{
+  "name": "Initiative Tracker",
+  "version": "1.0.0",
+  "description": "Track turns and rounds in a local encounter, with high or low initiative first.",
+  "author": "Gisle Kirkhaug",
+  "license": "GPL 3.0",
+  "categories": [
+    "tools"
+  ],
+  "icon": "./icon.svg",
+  "url": "./index.html",
+  "permissions": [],
+  "windowPrefs": {
+    "width": 510,
+    "height": 590
+  },
+  "minSize": {
+    "width": 320,
+    "height": 350
+  }
+}
