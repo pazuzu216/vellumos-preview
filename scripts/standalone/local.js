@@ -40,10 +40,13 @@ document.addEventListener('DOMContentLoaded',()=>{
   const sw=navigator.serviceWorker;
   const url=new URL('sw.js',root).href;
   const controlled=()=>sw?.controller?.scriptURL===url;
-  let timer;
+  let timer,claimTimer,watching;
   const ready={status:'ready',message:'Offline desktop ready.'};
   const installing={status:'checking',message:'Preparing offline desktop...',details:{installing:true}};
   function finish(error){
+    watching?.();
+    watching=null;
+    clearTimeout(claimTimer);
     clearTimeout(timer);
     timer=null;
     const state=controlled()?ready:{status:'degraded',message:error,action:'Check your connection and browser storage, then retry.'};
@@ -51,16 +54,34 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   async function register(){
     try{
+      // A bypassed navigation can leave this tab without a controller even
+      // though a previous build is active and a new one is waiting.
       const registration=await sw.register(url,{scope:root.href});
       if(controlled())return finish();
-      const worker=registration.installing||registration.waiting||registration.active;
+      const worker=registration.active||registration.installing||registration.waiting;
       if(!worker)return finish('No offline worker was installed.');
       function changed(){
         if(controlled())finish();
         else if(worker.state==='redundant')finish('The offline package could not be installed.');
-        else if(worker.state==='activated')finish('Reload this tab to activate offline access.');
+        else if(worker.state==='activated'){
+          // Activation and delivery of controllerchange are separate events.
+          worker.postMessage({type:'vellum-pages-claim'});
+          // Older workers don't understand the claim message. A repeated
+          // register() need not check for an update in a bypassed tab.
+          if(!registration.installing&&!registration.waiting&&navigator.onLine){
+            registration.update().catch(()=>{});
+          }
+          claimTimer=setTimeout(()=>{
+            if(registration.waiting||registration.installing){
+              startup.report('cache','checking',{...installing,message:'Offline update pending. Save your work and close other VellumOS tabs and windows.'});
+              return;
+            }
+            finish('Browser did not connect this tab to offline storage. Check service worker permissions and retry.');
+          },10000);
+        }
       }
       worker.addEventListener('statechange',changed);
+      watching=()=>worker.removeEventListener('statechange',changed);
       changed();
     }catch(error){
       finish('Offline registration failed: '+error.message);

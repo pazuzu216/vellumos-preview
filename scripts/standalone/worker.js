@@ -7,6 +7,10 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
   for(const k of await caches.keys())if(k.startsWith('vellum-pages-')&&k!==cacheId)await caches.delete(k);
   await clients.claim();
 })()));
+self.addEventListener('message',event=>{
+  if(event.data?.type!=='vellum-pages-claim'||!event.source?.url?.startsWith(root))return;
+  event.waitUntil(clients.claim());
+});
 self.addEventListener('fetch',e=>{
   const url=new URL(e.request.url);
   if(!url.href.startsWith(root)||e.request.method!=='GET')return;

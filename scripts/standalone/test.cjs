@@ -68,6 +68,27 @@ server.listen(0,'127.0.0.1',async()=>{
     });
     await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:process.env.PAGES_TEST_URL?300000:120000});
     await page.waitForFunction(()=>VellumSafeStartup.getSnapshot().subsystems.some(s=>s.id==='cache'&&s.status==='ready'));
+    if(name==='chromium'){
+      const tab=await context.newPage();
+      try{
+        const client=await context.newCDPSession(tab);
+        await client.send('Network.enable');
+        await client.send('Network.setBypassServiceWorker',{bypass:true});
+        await tab.addInitScript(()=>{
+          window.initialController=!!navigator.serviceWorker.controller;
+          window.cacheErrors=[];
+          window.addEventListener('vellumSafeStartupChanged',e=>{
+            for(const issue of e.detail.snapshot.issues)if(issue.id==='cache')cacheErrors.push(issue.message);
+          });
+        });
+        await tab.goto(url,{timeout:90000});
+        assert.equal(await tab.evaluate(()=>window.initialController),false);
+        await tab.waitForFunction(()=>navigator.serviceWorker.controller&&
+          window.VellumSafeStartup?.getSnapshot().subsystems.some(s=>s.id==='cache'&&s.status==='ready'));
+        assert.deepEqual(await tab.evaluate(()=>window.cacheErrors),[]);
+        console.log('PASS uncontrolled tab recovery');
+      }finally{await tab.close()}
+    }
     async function checkBackupTray(){
       assert.equal(await page.evaluate(()=>!!(window.dirMirror||window.mirrorMountManager||window.BackupManager)),false);
       await page.click('#localBackupTray');
