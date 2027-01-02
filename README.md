@@ -14,6 +14,8 @@ Write notes, sketch, read documents and play media with the built-in apps.
 You can also [build your own apps](docs/app-development.md) or turn the
 desktop into a virtual tabletop for game night.
 
+**[Build an app with Codex or Claude Code](docs/ai-app-development.md)** | [Starter app](examples/app-template/README.md) | [SDK reference](docs/sdk-reference.md)
+
 ![VellumOS with a Northwatch island map in Paint and session notes in Notepad against a twilight mountain wallpaper](docs/northwatch-desktop.png)
 
 *Preparing Northwatch in Paint and Notepad.* [Download the Twilight desktop wallpaper](docs/twilight.png).

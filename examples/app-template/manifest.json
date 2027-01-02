@@ -1,0 +1,22 @@
+{
+  "name": "Pocket List",
+  "version": "1.0.0",
+  "description": "Keep a short checklist in this desktop.",
+  "url": "./index.html",
+  "icon": "./icon.svg",
+  "permissions": [
+    "storage"
+  ],
+  "windowPrefs": {
+    "width": 460,
+    "height": 510
+  },
+  "minSize": {
+    "width": 280,
+    "height": 240
+  },
+  "categories": [
+    "tools"
+  ],
+  "license": "GPL-3.0-only"
+}

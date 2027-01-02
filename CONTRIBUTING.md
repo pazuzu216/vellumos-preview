@@ -2,6 +2,8 @@
 
 Read [Windows setup](docs/vellumos-install-windows.md) and [Security](SECURITY.md).
 For an SDK example, see [App development](docs/app-development.md).
+For coding assistants, start with [AGENTS.md](AGENTS.md) and the
+[app walkthrough](docs/ai-app-development.md).
 Use a separate installation, test accounts and synthetic files only.
 Verify the untouched checkout with npm run public:check before installing.
 Run npm ci, npm run vellumos:build, npm run build, npm run test:release and npm test before submitting.

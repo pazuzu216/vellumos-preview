@@ -1,0 +1,16 @@
+* { box-sizing: border-box; }
+body { margin: 16px; color: #203535; background: #f7faf9; font: 15px system-ui; }
+header, div, li { display: flex; align-items: center; gap: 9px; }
+h1 { margin: 0; font-size: 20px; }
+fieldset { margin: 16px 0 0; padding: 0; border: 0; min-width: 0; }
+button, input { font: inherit; border-radius: 5px; padding: 8px; }
+button { background: #16695f; border: 0; color: white; cursor: pointer; }
+button:disabled { opacity: .6; }
+#task { flex: 1; min-width: 0; border: 1px solid #8ba39c; }
+ul { list-style: none; padding: 0; }
+li { padding: 6px 0; border-bottom: 1px solid #d5e0dc; }
+li button { background: transparent; color: #923c29; }
+label { flex: 1; overflow-wrap: anywhere; }
+input:checked + span { text-decoration: line-through; color: #586a69; }
+output { display: block; padding-bottom: 10px; color: #36514b; }
+input[type=checkbox] { margin-right: 10px; accent-color: #16695f; }

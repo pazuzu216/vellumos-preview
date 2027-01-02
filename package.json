@@ -8,6 +8,8 @@
   ],
   "scripts": {
     "build:standalone": "node scripts/standalone/build.cjs",
+    "build:example": "node scripts/standalone/build.cjs --example",
+    "test:example": "node scripts/standalone/template-test.cjs",
     "test:standalone": "node scripts/standalone/test.cjs",
     "preview:standalone": "node scripts/standalone/serve.cjs",
     "build": "npm run build --workspace @tsim/shared --workspace @tsim/entropy-agent --workspace @tsim/server",

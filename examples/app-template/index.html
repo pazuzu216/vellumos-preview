@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pocket List</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="./coc-app-sdk.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header><img src="icon.svg" alt="" width="32" height="32"><h1>Pocket List</h1></header>
+  <main>
+    <fieldset disabled>
+      <div><input id="task" aria-label="New task" placeholder="New task" maxlength="160"><button id="add">Add</button></div>
+      <ul></ul>
+    </fieldset>
+    <output aria-live="polite">Opening list...</output>
+    <button id="retry" hidden>Retry</button>
+  </main>
+</body>
+</html>

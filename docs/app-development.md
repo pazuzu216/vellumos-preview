@@ -1,5 +1,9 @@
 # Build a VellumOS app
 
+For a guided first project, see [Build an app with Codex or Claude Code](ai-app-development.md).
+The [Pocket List template](../examples/app-template/README.md) installs in a
+local App Store. See the [browser SDK reference](sdk-reference.md) for calls and events.
+
 TSim serves the desktop and manages accounts and game sessions.
 The desktop hosts app windows in frames. Apps use the browser SDK to
 request host actions and listen for events. A game GM is not the global

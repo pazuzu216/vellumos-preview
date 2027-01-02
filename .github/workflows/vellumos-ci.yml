@@ -100,6 +100,12 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
           path: dist/VellumOS
+      # Build the example only after capturing the normal Pages artifact.
+      - name: Install and exercise the SDK starter app offline
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/browser/node_modules"
+          npm run build:example
+          npm run test:example
 
   pages:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'

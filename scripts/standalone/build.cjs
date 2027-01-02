@@ -85,6 +85,21 @@ copy(__dirname+'/video-local.html.in',video+'index.html');
 copy(__dirname+'/video-local.js',video+'local.js');
 apps.push({name:localVideo.name,version:localVideo.version,description:localVideo.description,
   icon:video+'icon.svg',manifestUrl:video+'manifest.json'});
+// Only include an example when explicitly requested in a development build.
+if(process.argv[2]==='--example'){
+  const id=process.argv[3]||'app-template';
+  if(!/^[a-z][a-z0-9-]{0,63}$/.test(id))throw Error('Expected a folder name under examples/');
+  const dir='apps/'+id+'/';
+  if(fs.existsSync(out+dir))throw Error('App directory already exists: '+dir);
+  copy('examples/'+id,dir);
+  copy(legacy+'apps/player-rolls/coc-app-sdk.js',dir+'coc-app-sdk.js');
+  const m=JSON.parse(fs.readFileSync(out+dir+'manifest.json'));
+  if(m.url!=='./index.html'||m.icon!=='./icon.svg'||!m.name||!m.version||
+      !fs.existsSync(out+dir+'index.html')||!fs.existsSync(out+dir+'icon.svg'))
+    throw Error('Expected the example manifest layout, index.html and icon.svg');
+  if(apps.some(app=>app.name===m.name))throw Error('Duplicate app name: '+m.name);
+  apps.push({name:m.name,version:m.version,description:m.description,icon:dir+'icon.svg',manifestUrl:dir+'manifest.json'});
+}
 write('apps/catalog.json',JSON.stringify({version:1,name:'Local',apps}));
 for(const f of ['LICENSE','THIRD_PARTY_NOTICES.md','docs/twilight.png'])copy(f,path.basename(f));
 for(const f of ['local.js','northwatch.js','local.css','backup.js'])copy(__dirname+'/'+f,f);
