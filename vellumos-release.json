@@ -1071,7 +1071,7 @@
     "scripts/standalone/serve.cjs": "d0c7e9dbaf4e2315c9a556489d065c73be31a86ff6b9e8e7d0a1c798baf33b29",
     "scripts/standalone/site.css": "881378e5c995d38886f906d8f7870b83a2bc8d095f308be6d1d213be79e5e070",
     "scripts/standalone/site.html.in": "05e6185e76e22e8628b4ab68dd355360f45974312da34011dfeb6b96ae5c91bc",
-    "scripts/standalone/test.cjs": "514177e6bb03ec31dcb79cda06001e108dea2355773f280bc44d0c9c6f6ded15",
+    "scripts/standalone/test.cjs": "a6dc8b0208baeb94b5b3d6aa7cb350f3108baec5cb78ecabcd8e17dae0d35840",
     "scripts/standalone/worker.js": "2764ff9f21779ca3a5c0f6a055f17c57cca1d74514c3873a36d558d33321ac18",
     "scripts/vellumos-baseline-vtt.cjs": "ceaf9ece320e52ca56b5e29860efc32b47998cb15f8c5a18084c18a1cfd8ac15",
     "scripts/vellumos-baseline-vtt.test.cjs": "5d25d1ce4aaa9e431314a69bb10997d03df8c381c101994cb1cd26686379f59b",

@@ -120,7 +120,7 @@ server.listen(0,'127.0.0.1',async()=>{
       await page.locator('#backupSettingsPanel').waitFor({state:'hidden'});
     }
     await checkBackupTray();
-    async function checkWindows(){
+    async function checkWindows(restored=false){
       const pdf=page.locator('#pdfReaderPanel');
       if(await pdf.isVisible()){
         await page.locator('#closePdfReader').click();
@@ -128,9 +128,15 @@ server.listen(0,'127.0.0.1',async()=>{
       }
       for(const id of ['notepadPanel_1','paintPanel_1']){
         const panel=page.locator('#'+id);
+        const task=page.locator('#taskbar [data-panel-id="'+id+'"]');
+        // A restored session may have persisted a minimized window.
+        if(restored && await panel.locator('.btn-minimize').getAttribute('title')==='Restore'){
+          await task.click();
+          await panel.waitFor({state:'visible'});
+        }
         await panel.locator('.btn-minimize').click();
         await panel.waitFor({state:'hidden'});
-        await page.locator('#taskbar [data-panel-id="'+id+'"]').click();
+        await task.click();
         await panel.waitFor({state:'visible'});
       }
       await page.waitForTimeout(150);
@@ -202,7 +208,7 @@ server.listen(0,'127.0.0.1',async()=>{
     await page.waitForTimeout(4200);
     console.log('offline',errors,await page.evaluate(()=>[document.title,document.readyState,!!navigator.serviceWorker?.controller,window.appStorage?.getItem('coc_notepad_instances')?.length]));
     assert.equal(await page.locator('#notepadTextarea_1').inputValue(),'Keep my changes');
-    await checkWindows();
+    await checkWindows(true);
     await checkBackupTray();
     await store();
     await page.locator('[data-local-app="Maps"]').waitFor();
